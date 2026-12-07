@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimikara N3 — Học Từ Vựng & Giữ Chuỗi</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root{--bg:#fdfbf7;--line:#ebe6dc;--ink:#2b292d;--pink:#ffd6e0;--pink2:#ff8fab;--blue:#d8f3ff;--green:#dcfce7;--green2:#4ade80;--yellow:#fef08a;--purple:#f3e8ff;--orange:#ffedd5;--sh:4px 4px 0 #2b292d;--sh2:2px 2px 0 #2b292d}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Nunito',sans-serif}.jp{font-family:'Noto Sans JP',sans-serif}
+body{color:var(--ink);background:var(--bg);background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to bottom,var(--line) 1px,transparent 1px);background-size:24px 24px;padding:16px 14px 90px}
+.wrap{max-width:960px;margin:0 auto}.box{background:#fff;border:2.5px solid var(--ink);border-radius:20px;box-shadow:var(--sh);padding:18px;margin-bottom:18px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}.pills,.nav,.unit-filter{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:2px solid var(--ink);border-radius:99px;padding:6px 14px;font-weight:800;background:var(--blue);box-shadow:var(--sh2);font-size:.9rem}
+.nav{margin-bottom:18px}.tab{border:2.5px solid var(--ink);border-radius:14px;padding:10px 16px;font-weight:900;background:#fff;cursor:pointer;box-shadow:var(--sh2);font-size:.92rem}
+.tab.act{background:var(--pink);transform:translate(1px,1px)}.hide{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.streak-card{background:linear-gradient(135deg,#fff5f7,#fff);border:2.5px solid var(--ink);border-radius:20px;box-shadow:var(--sh);padding:18px;margin-bottom:18px}
+.dots{display:flex;justify-content:space-between;gap:6px;text-align:center;font-size:.78rem;font-weight:800;margin-top:12px}
+.dot{width:32px;height:32px;margin:0 auto 4px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;background:#fff}
+.dot.on{background:var(--pink2);color:#fff}.bar{height:12px;background:#e2e8f0;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden;margin-top:6px}
+.fill{height:100%;background:var(--green2);transition:width .3s}
+.srs-banner{background:linear-gradient(135deg,var(--yellow),var(--orange));border:2.5px solid var(--ink);border-radius:18px;padding:16px;margin-bottom:18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;box-shadow:var(--sh)}
+.u-btn{padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:#fff;font-weight:800;cursor:pointer;font-size:.82rem}.u-btn.act{background:var(--blue)}
+.group-card{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:14px;box-shadow:var(--sh2);cursor:pointer}
+.flashcard{background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:var(--sh);padding:24px 18px;text-align:center;min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;cursor:pointer}
+.f-word{font-size:2.4rem;font-weight:900}.f-hira{font-size:1.15rem;color:#e11d48;font-weight:800}
+.f-mean{font-size:1.3rem;font-weight:900;color:#1d4ed8;background:var(--blue);padding:6px 16px;border-radius:12px;border:2px solid var(--ink)}
+.f-mnem{background:var(--purple);border:1.5px solid var(--ink);border-radius:12px;padding:8px 12px;font-size:.9rem;width:100%;text-align:left}
+.f-ex{background:#fefce8;border:1.5px dashed #ca8a04;border-radius:12px;padding:10px 14px;font-size:.95rem;text-align:left;width:100%}
+.srs-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.srs-btn{padding:12px 6px;border:2.5px solid var(--ink);border-radius:14px;font-weight:900;cursor:pointer;box-shadow:var(--sh2);font-size:.88rem}
+.quiz-opt{width:100%;text-align:left;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;font-weight:800;margin-bottom:8px;cursor:pointer;box-shadow:var(--sh2)}
+.quiz-opt.ok{background:var(--green2);color:#fff}.quiz-opt.no{background:#fb7185;color:#fff}
+.btn{width:100%;padding:11px;border:2px solid var(--ink);border-radius:12px;font-weight:900;background:var(--green);cursor:pointer;box-shadow:var(--sh2)}.btn:disabled{background:#e5e7eb;color:#6b7280;box-shadow:none}
+input,select{border:2px solid var(--ink);border-radius:10px;padding:8px 10px;font-weight:700;width:100%}
+.art{width:84px;height:84px;border:2px solid var(--ink);border-radius:20px;margin:0 auto;display:flex;align-items:center;justify-content:center;background:var(--orange)}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--green);border:2px solid var(--ink);border-radius:10px;padding:6px 12px;font-weight:800;margin:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="box top">
+    <div><h1>🎧 Mimikara Oboeru N3</h1><small>Học theo nhóm nhỏ • Mẹo nhớ nhanh • Ôn ngắt quãng • Đổi thưởng</small></div>
+    <div class="pills"><div class="pill">⭐ Cấp <span id="lv">1</span></div><div class="pill" style="background:var(--yellow)">🪙 <span id="gd">0</span> Xu</div><div class="pill" style="background:var(--pink)">🔥 Chuỗi <span id="st">0</span> ngày</div></div>
+  </div>
+  <div class="streak-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <div><b>🔥 Tiến độ giữ chuỗi Mimikara N3</b><div style="font-size:.85rem;color:#57534e">Học xong 1 nhóm từ hoặc thắng 1 vòng bài tập để điểm danh hôm nay! (Bỏ lỡ 1 ngày chuỗi về 0)</div></div>
+      <span id="today-badge" style="padding:5px 12px;border-radius:99px;border:2px solid var(--ink);font-weight:900;background:#fff;font-size:.85rem">⏳ Chưa điểm danh</span>
+    </div>
+    <div style="margin-top:10px"><small><b id="ms-label">Mốc thưởng tiếp theo: 0/3 ngày</b></small><div class="bar"><div class="fill" id="ms-bar" style="width:0%"></div></div></div>
+    <div class="dots" id="week-dots"></div>
+  </div>
+  <div class="nav">
+    <button class="tab act" id="t1" onclick="go(1)">📖 Học Từ Vựng & SRS</button>
+    <button class="tab" id="t2" onclick="go(2)">🎮 Trò Chơi Bài Tập</button>
+    <button class="tab" id="t3" onclick="go(3)">🎁 Tiệm Đồ Ăn Vặt (<span id="bg">0</span>)</button>
+  </div>
+  <div id="p1">
+    <div class="srs-banner">
+      <div><h3>🧠 Ôn Hôm Nay (Lặp lại ngắt quãng)</h3><p id="srs-status" style="font-size:.9rem">Đang kiểm tra các từ sắp quên...</p></div>
+      <button class="tab" style="background:#fff" onclick="startSRS()">▶ Ôn ngay (<span id="due-cnt">0</span> từ)</button>
+    </div>
+    <div id="study-arena" class="hide" style="margin-bottom:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b id="arena-title">Đang học...</b><button class="tab" style="padding:6px 12px" onclick="closeArena()">✕ Đóng</button></div>
+      <div class="flashcard" onclick="flipCard()">
+        <div id="fc-front"><div class="f-hira jp" id="fc-hira"></div><div class="f-word jp" id="fc-kanji"></div><small style="color:#6b7280;margin-top:10px;display:block">👆 Chạm vào thẻ để lật xem nghĩa, mẹo nhớ & ví dụ</small></div>
+        <div id="fc-back" class="hide" style="width:100%;display:flex;flex-direction:column;gap:10px;align-items:center"><div class="f-mean" id="fc-mean"></div><div class="f-mnem" id="fc-mnem"></div><div class="f-ex jp" id="fc-ex"></div></div>
+      </div>
+      <button class="tab" style="width:100%;margin-top:10px;background:var(--blue)" onclick="speakJP()">🔊 Nghe phát âm tiếng Nhật</button>
+      <div class="srs-btns">
+        <button class="srs-btn" style="background:#fecdd3" onclick="rateCard(1)">😵 Quên (Lặp lại ngay)</button>
+        <button class="srs-btn" style="background:var(--yellow)" onclick="rateCard(2)">🤔 Hơi nhớ (1 ngày)</button>
+        <button class="srs-btn" style="background:var(--green)" onclick="rateCard(3)">😎 Thuộc làu (3 ngày)</button>
+      </div>
+    </div>
+    <div class="box">
+      <h3>📦 Chia Nhóm Từ Vựng (Mỗi nhóm 10 từ)</h3>
+      <p style="font-size:.88rem;color:#57534e;margin:4px 0 12px">Đã nạp <b id="total-words">0</b> từ vựng. Chọn Unit bên dưới để lọc:</p>
+      <div class="unit-filter" id="unit-filter"></div><div class="grid" id="vocab-groups"></div>
+    </div>
+  </div>
+  <div id="p2" class="hide">
+    <div class="box" id="quiz-menu"><h3>🎮 Đấu Trường Bài Tập Mimikara N3</h3><p style="font-size:.9rem;color:#57534e;margin:6px 0 14px">Làm bài trắc nghiệm tương tác trực tiếp, chấm điểm và giải thích ngay!</p><div class="grid" id="quiz-list"></div></div>
+    <div class="box hide" id="quiz-play">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><b id="q-title">Câu hỏi</b><button class="tab" style="padding:6px 12px" onclick="exitQuiz()">✕ Thoát</button></div>
+      <p class="jp" id="q-text" style="font-size:1.15rem;font-weight:800;margin-bottom:14px;background:#f8fafc;padding:12px;border-radius:12px;border:2px solid var(--ink)"></p>
+      <div id="q-opts"></div><div id="q-exp" class="hide" style="margin-top:10px;padding:10px;border-radius:10px;background:#fefce8;border:1.5px solid #ca8a04;font-weight:700"></div>
+      <button class="btn hide" id="q-next" style="margin-top:12px;background:var(--blue)" onclick="nextQ()">Câu tiếp theo ➔</button>
+    </div>
+  </div>
+  <div id="p3" class="hide">
+    <div class="box" style="display:flex;gap:8px;flex-wrap:wrap">
+      <input id="rn" placeholder="Thêm món thưởng (vd: Bánh tráng trộn)..." style="flex:2;min-width:160px">
+      <select id="ri" style="flex:1;min-width:130px"><option value="latte">🥤 Latte</option><option value="sausage">🍢 Lạp xưởng</option><option value="snack">🍿 Đồ ăn vặt</option><option value="boba">🧋 Trà sữa</option></select>
++ Thêm
+
+🎒 Túi Phiếu Đã Đổi
+
+
+
+const VOCAB_DB=[];const QUIZ_SETS=[];
+function ADD_V(txt){txt.split(';').forEach(l=>{const p=l.trim().split('|');if(p.length>=7)VOCAB_DB.push({id:+p[0],u:p[1],k:p[2],h:p[3],m:p[4],mn:p[5],ex:p[6]});});draw();}
+function ADD_Q(id,title,desc,txt){const qs=[];txt.split(';').forEach(l=>{const p=l.trim().split('|');if(p.length>=4)qs.push({q:p[0],opts:p[1].split(','),ans:+p[2],exp:p[3]});});QUIZ_SETS.push({id,title,desc,qs});draw();}
+const SVG={latte:<svg viewBox="0 0 100 100" width="64"><rect x="30" y="32" width="40" height="54" rx="8" fill="#d4a373" stroke="#2b292d" stroke-width="5"/><path d="M30 48Q50 42 70 48V80H30Z" fill="#faedcd"/><ellipse cx="50" cy="32" rx="22" ry="7" fill="#fff" stroke="#2b292d" stroke-width="4"/><path d="M56 30L66 10" stroke="#ff8fab" stroke-width="6" stroke-linecap="round"/></svg>,sausage:<svg viewBox="0 0 100 100" width="64"><line x1="20" y1="80" x2="82" y2="18" stroke="#a98467" stroke-width="6" stroke-linecap="round"/><rect x="34" y="26" width="24" height="48" rx="12" transform="rotate(45 46 50)" fill="#e05a47" stroke="#2b292d" stroke-width="5"/><line x1="42" y1="40" x2="58" y2="56" stroke="#ffd166" stroke-width="4" stroke-dasharray="6 4"/></svg>,snack:<svg viewBox="0 0 100 100" width="64"><polygon points="28,38 72,38 66,86 34,86" fill="#ff8fab" stroke="#2b292d" stroke-width="5"/><circle cx="40" cy="30" r="10" fill="#facc15" stroke="#2b292d" stroke-width="4"/><circle cx="58" cy="30" r="10" fill="#fb923c" stroke="#2b292d" stroke-width="4"/></svg>,boba:<svg viewBox="0 0 100 100" width="64"><polygon points="32,32 68,32 63,86 37,86" fill="#f3d5b5" stroke="#2b292d" stroke-width="5"/><line x1="54" y1="27" x2="62" y2="10" stroke="#2b292d" stroke-width="6" stroke-linecap="round"/><circle cx="44" cy="76" r="4" fill="#2b292d"/><circle cx="56" cy="76" r="4" fill="#2b292d"/><circle cx="50" cy="68" r="4" fill="#2b292d"/></svg>};
+const dStr=(off=0)=>{const d=new Date();d.setDate(d.getDate()+off);return d.toISOString().slice(0,10)};
+let S=JSON.parse(localStorage.getItem('mimi_only_v1'))||{gold:0,exp:0,streak:0,lastDate:null,history:[],inv:[],srs:{},doneGroups:[],rews:[{id:'r1',n:'Uống hết 1 ly Latte',i:'latte',c:150},{id:'r2',n:'Ăn lạp xưởng nướng đá lá thiên nhiên',i:'sausage',c:250},{id:'r3',n:'Combo Đồ ăn vặt tự chọn',i:'snack',c:350},{id:'r4',n:'Ly Trà sữa full topping',i:'boba',c:450}]};
+const save=()=>localStorage.setItem('mimi_only_v1',JSON.stringify(S));
+if(S.lastDate&&S.lastDate!==dStr(0)&&S.lastDate!==dStr(-1)){S.streak=0;save();}
+function checkIn(g=50){const td=dStr(0);if(S.lastDate!==td){S.streak=(S.lastDate===dStr(-1))?S.streak+1:1;S.lastDate=td;S.history.push(td);}S.gold+=g;S.exp+=25;save();draw();}
+function go(n){[1,2,3].forEach(i=>{document.getElementById('p'+i).classList.toggle('hide',n!==i);document.getElementById('t'+i).classList.toggle('act',n===i);});}
+let curUnit='ALL',queue=[],qIdx=0,curGrpId='';
+const getDueWords=()=>VOCAB_DB.filter(w=>S.srs[w.id]&&S.srs[w.id]<=dStr(0));
+function openGroup(gid,words,label){curGrpId=gid;queue=[...words];qIdx=0;document.getElementById('arena-title').textContent=label;document.getElementById('study-arena').classList.remove('hide');showCard();}
+function startSRS(){const due=getDueWords();if(!due.length){alert('🎉 Hôm nay không có từ nào đến hạn ôn! Hãy học nhóm từ mới bên dưới nhé!');return;}curGrpId='';queue=due;qIdx=0;document.getElementById('arena-title').textContent=Ôn tập ngắt quãng (${due.length} từ);document.getElementById('study-arena').classList.remove('hide');showCard();}
+function closeArena(){document.getElementById('study-arena').classList.add('hide')}
+function showCard(){const w=queue[qIdx];document.getElementById('fc-front').classList.remove('hide');document.getElementById('fc-back').classList.add('hide');document.getElementById('fc-hira').textContent=#${w.id} • ${w.h};document.getElementById('fc-kanji').textContent=w.k;document.getElementById('fc-mean').textContent=w.m;document.getElementById('fc-mnem').innerHTML=💡 <b>Mẹo nhớ:</b> ${w.mn};document.getElementById('fc-ex').innerHTML=📝 <b>Ví dụ:</b> ${w.ex};}
+function flipCard(){document.getElementById('fc-front').classList.toggle('hide');document.getElementById('fc-back').classList.toggle('hide');}
+function speakJP(){if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(queue[qIdx].h);u.lang='ja-JP';speechSynthesis.speak(u);}}
+function rateCard(lvl){const w=queue[qIdx];if(lvl===1)queue.push(w);else if(lvl===2)S.srs[w.id]=dStr(1);else S.srs[w.id]=dStr(3);qIdx++;if(qIdx>=queue.length){if(curGrpId&&!S.doneGroups.includes(curGrpId))S.doneGroups.push(curGrpId);checkIn(50);closeArena();alert('🎉 Xuất sắc! Bạn đã hoàn thành chặng học (+50 Xu & giữ vững chuỗi Mimikara N3)!');}else showCard();}
+let activeQuiz=null,qzIdx=0,qzScore=0;
+function startQuiz(qid){activeQuiz=QUIZ_SETS.find(q=>q.id===qid);qzIdx=0;qzScore=0;document.getElementById('quiz-menu').classList.add('hide');document.getElementById('quiz-play').classList.remove('hide');renderQ();}
+function exitQuiz(){document.getElementById('quiz-menu').classList.remove('hide');document.getElementById('quiz-play').classList.add('hide');}
+function renderQ(){const item=activeQuiz.qs[qzIdx];document.getElementById('q-title').textContent=${activeQuiz.title} • Câu ${qzIdx+1}/${activeQuiz.qs.length};document.getElementById('q-text').textContent=item.q;document.getElementById('q-exp').classList.add('hide');document.getElementById('q-next').classList.add('hide');document.getElementById('q-opts').innerHTML=item.opts.map((o,i)=><button class="quiz-opt jp" onclick="pickOpt(${i},this)">${['A','B','C','D'][i]}. ${o}</button>).join('');}
+function pickOpt(i,btn){const item=activeQuiz.qs[qzIdx];const btns=document.querySelectorAll('.quiz-opt');btns.forEach(b=>b.disabled=true);if(i===item.ans){btn.classList.add('ok');qzScore++;}else{btn.classList.add('no');btns[item.ans].classList.add('ok');}const exp=document.getElementById('q-exp');exp.textContent=item.exp;exp.classList.remove('hide');document.getElementById('q-next').classList.remove('hide');}
+function nextQ(){qzIdx++;if(qzIdx>=activeQuiz.qs.length){checkIn(50);exitQuiz();alert(🏆 Hoàn thành bài tập: Đúng ${qzScore}/${activeQuiz.qs.length} câu! Nhận +50 Xu!);}else renderQ();}
+function buy(id){const r=S.rews.find(a=>a.id===id);if(!r||S.gold<r.c)return;S.gold-=r.c;S.inv.push({u:Date.now(),n:r.n});save();draw()}
+function use(u){S.inv=S.inv.filter(a=>a.u!==u);save();draw()}
+function addR(){const n=document.getElementById('rn').value.trim();if(!n)return;S.rews.push({id:'r'+Date.now(),n,i:document.getElementById('ri').value,c:+document.getElementById('rc').value||150});document.getElementById('rn').value='';save();draw()}
+function draw(){
+const td=dStr(0);document.getElementById('lv').textContent=Math.floor(S.exp/100)+1;document.getElementById('gd').textContent=S.gold;document.getElementById('st').textContent=S.streak;document.getElementById('bg').textContent=S.inv.length;document.getElementById('total-words').textContent=VOCAB_DB.length;
+const okToday=S.lastDate===td,tb=document.getElementById('today-badge');tb.textContent=okToday?'✅ Hôm nay đã điểm danh':'⏳ Chưa điểm danh';tb.style.background=okToday?'var(--green)':'#fff';
+const tg=S.streak<3?3:S.streak<7?7:S.streak<14?14:30;document.getElementById('ms-label').textContent=Mốc thưởng tiếp theo: ${S.streak}/${tg} ngày;document.getElementById('ms-bar').style.width=Math.min(100,Math.round(S.streak/tg*100))+'%';
+const ci=(new Date().getDay()+6)%7;document.getElementById('week-dots').innerHTML=['T2','T3','T4','T5','T6','T7','CN'].map((l,i)=>{const ds=dStr(i-ci);return<div><div class="dot ${S.history.includes(ds)?'on':''}">${S.history.includes(ds)?'✓':''}</div>${l}</div>;}).join('');
+const due=getDueWords();document.getElementById('due-cnt').textContent=due.length;document.getElementById('srs-status').textContent=due.length?Có ${due.length} từ sắp quên cần ôn lại hôm nay!:'Chưa có từ nào đến hạn ôn. Hãy học nhóm từ mới bên dưới!';
+const units=['ALL',...new Set(VOCAB_DB.map(w=>w.u))];document.getElementById('unit-filter').innerHTML=units.map(u=><button class="u-btn ${curUnit===u?'act':''}" onclick="curUnit='${u}';draw()">${u==='ALL'?'Tất cả':u}</button>).join('');
+const filtered=curUnit==='ALL'?VOCAB_DB:VOCAB_DB.filter(w=>w.u===curUnit);let gHtml='';
+for(let i=0;i<filtered.length;i+=10){const chunk=filtered.slice(i,i+10),gid=${curUnit}_${chunk[0].id},isDone=S.doneGroups.includes(gid),label=Nhóm ${Math.floor(i/10)+1} (Từ #${chunk[0].id} – #${chunk[chunk.length-1].id});gHtml+=<div class="group-card" style="background:${isDone?'var(--green)':'#fff'}" onclick='openGroup("${gid}",${JSON.stringify(chunk).replace(/'/g,"&#39;")},"${label}")'><div style="display:flex;justify-content:space-between"><b>📦 ${label}</b><span>${isDone?'✅':'▶'}</span></div><small style="color:#57534e">${chunk[0].u} • ${chunk.length} thẻ từ + Mẹo nhớ</small></div>;}
+document.getElementById('vocab-groups').innerHTML=gHtml;
+document.getElementById('quiz-list').innerHTML=QUIZ_SETS.map(q=><div class="group-card" style="background:var(--blue)" onclick="startQuiz('${q.id}')"><b>🎯 ${q.title}</b><br><small>${q.desc} (${q.qs.length} câu)</small></div>).join('');
+document.getElementById('rg').innerHTML=S.rews.map(r=><div class="box" style="text-align:center;margin:0"><div class="art">${SVG[r.i]||SVG.snack}</div><b style="display:block;margin:8px 0">${r.n}</b><button class="btn" style="background:var(--yellow)" ${S.gold<r.c?'disabled':''} onclick="buy('${r.id}')">🪙 Đổi (${r.c} Xu)</button></div>).join('');
+document.getElementById('inv').innerHTML=S.inv.length?S.inv.map(a=><span class="tag">🎟️ ${a.n} <button onclick="use(${a.u})" style="padding:2px 6px;border-radius:6px;border:1px solid #000;cursor:pointer">Đã dùng</button></span>).join(''):'Chưa có phiếu thưởng nào.';
+}
+draw();
+function ADD_V(txt){txt.split(/[\n;]+/).forEach(l=>{const p=l.trim().split('|');if(p.length>=7)VOCAB_DB.push({id:+p[0],u:p[1],k:p[2],h:p[3],m:p[4],mn:p[5],ex:p[6]});});draw();}
+
+ADD_V(`
+1|Unit 01 Danh từ A|男性|だんせい|Nam giới, đàn ông|Đàn (だん) ông tính (せい) tình mạnh mẽ.|理想の男性と結婚する。(Kết hôn với người đàn ông lý tưởng.);
+2|Unit 01 Danh từ A|女性|じょせい|Nữ giới, phụ nữ|Nữ (じょ) tính (せい) dịu dàng.|あの女性はだれですか。(Người phụ nữ kia là ai vậy?);
+3|Unit 01 Danh từ A|高齢|こうれい|Cao tuổi, lớn tuổi|Cao (こう) niên, tuổi tác (れい).|祖母は高齢だが、まだとても元気だ。(Bà tôi đã cao tuổi nhưng vẫn rất khỏe.);
+4|Unit 01 Danh từ A|年上|としうえ|Lớn tuổi hơn, bề trên|Số năm (とし) ở phía trên (うえ).|彼女は私より三つ年上だ。(Cô ấy lớn hơn tôi 3 tuổi.);
+5|Unit 01 Danh từ A|目上|めうえ|Bề trên, cấp trên|Ánh mắt (め) nhìn lên trên (うえ) kính trọng.|目上の人には敬語で話したほうがいい。(Nên nói kính ngữ với người bề trên.);
+6|Unit 01 Danh từ A|先輩|せんぱい|Tiền bối, đàn anh/chị|Người đi trước (せん) trong nhóm (ぱい).|職場では彼のほうが先輩だ。(Ở nơi làm việc anh ấy là tiền bối.);
+7|Unit 01 Danh từ A|後輩|こうはい|Hậu bối, đàn em|Người đi sau (こう) trong nhóm (はい).|田中さんは私の後輩です。(Tanaka là hậu bối của tôi.);
+8|Unit 01 Danh từ A|上司|じょうし|Cấp trên, sếp|Người cai quản (し) ở cấp trên (じょう).|上司に相談してから決定する。(Bàn bạc với cấp trên rồi mới quyết định.);
+9|Unit 01 Danh từ A|相手|あいて|Đối phương, đối thủ|Bàn tay (て) đối diện (あい) mình.|相手の目を見て話す。(Nhìn vào mắt đối phương để nói chuyện.);
+10|Unit 01 Danh từ A|知り合い|しりあい|Người quen|Biết (しり) và gặp gỡ (あい) nhau.|知り合いに息子の就職を頼む。(Nhờ người quen xin việc cho con trai.);
+11|Unit 01 Danh từ A|友人|ゆうじん|Bạn bè, bằng hữu|Hữu (ゆう) nhân (じん) = bạn thân.|ええ、学生時代の友人です。(Vâng, là bạn thời sinh viên.);
+12|Unit 01 Danh từ A|仲|なか|Mối quan hệ, tình cảm|Chữ Nhân (亻) đứng giữa (中) gắn kết hai người.|私は山本さんと仲がいい。(Tôi có quan hệ rất thân với anh Yamamoto.);
+13|Unit 01 Danh từ A|生年月日|せいねんがっぴ|Ngày tháng năm sinh|Sinh (せい) năm (ねん) tháng (がっ) ngày (ぴ).|書類に生年月日を記入する。(Điền ngày tháng năm sinh vào hồ sơ.);
+14|Unit 01 Danh từ A|誕生|たんじょう|Sự ra đời, chào đời|Ngày sinh (たん) ra cuộc sống (じょう) mới.|結婚2年目に子どもが誕生した。(Năm thứ 2 kết hôn thì em bé chào đời.);
+15|Unit 01 Danh từ A|年|とし|Năm, tuổi tác|Đọc là とし khi chỉ tuổi tác hoặc năm tháng.|父は年より若く見える。(Bố tôi trông trẻ hơn tuổi.);
+16|Unit 01 Danh từ A|出身|しゅっしん|Xuất thân, quê quán|Xuất (しゅっ) phát điểm của bản thân (しん).|ご出身はどちらですか。(Quê quán của bạn ở đâu?);
+17|Unit 01 Danh từ A|故郷|こきょう|Quê hương, cố hương|Cố (こ) hương (きょう) nơi chôn nhau cắt rốn.|もう何年も故郷に帰っていない。(Đã nhiều năm rồi chưa về quê hương.);
+18|Unit 01 Danh từ A|成長|せいちょう|Trưởng thành, phát triển|Thành (せい) người lớn (ちょう).|子どもの成長を喜ぶ。(Vui mừng trước sự trưởng thành của con.);
+19|Unit 01 Danh từ A|成人|せいじん|Người trưởng thành (20 tuổi)|Thành (せい) nhân (じん).|日本では二十歳以上の人を成人という。(Ở Nhật người từ 20 tuổi trở lên gọi là thành nhân.);
+20|Unit 01 Danh từ A|合格|ごうかく|Thi đỗ, đạt tiêu chuẩn|Hợp (ごう) với quy cách (かく) đề ra.|大学に合格する。(Thi đỗ đại học.);
+21|Unit 01 Danh từ A|進学|しんがく|Học lên cao|Tiến (しん) lên bậc học (がく) cao hơn.|大学院に進学する。(Học lên cao học.);
+22|Unit 01 Danh từ A|退学|たいがく|Bỏ học, thôi học|Rút lui (たい) khỏi việc học (がく).|病気で大学を退学した。(Bỏ học đại học vì bị bệnh.);
+23|Unit 01 Danh từ A|就職|しゅうしょく|Tìm việc làm, nhận việc|Bắt đầu vào (しゅう) chức vụ (しょく).|旅行会社に就職する。(Xin vào làm ở công ty du lịch.);
+24|Unit 01 Danh từ A|退職|たいしょく|Nghỉ việc, nghỉ hưu|Rút lui (たい) khỏi chức vụ (しょく).|長年勤めた会社を退職した。(Nghỉ việc ở công ty đã gắn bó nhiều năm.);
+25|Unit 01 Danh từ A|失業|しつぎょう|Thất nghiệp|Đánh mất (しつ) nghề nghiệp (ぎょう).|会社が倒産して失業した。(Công ty phá sản nên bị thất nghiệp.);
+26|Unit 01 Danh từ A|残業|ざんぎょう|Làm thêm giờ, tăng ca|Công việc (ぎょう) còn sót lại (ざん).|残業が多くて疲れた。(Làm thêm giờ nhiều nên mệt.);
+27|Unit 01 Danh từ A|生活|せいかつ|Cuộc sống, sinh hoạt|Sinh (せい) hoạt (かつ) hằng ngày.|健康的な生活を送る。(Sống một cuộc sống lành mạnh.);
+28|Unit 01 Danh từ A|通勤|つうきん|Đi làm (hằng ngày)|Đi lại thông suốt (つう) để làm việc (きん).|毎日1時間かけて通勤している。(Mỗi ngày mất 1 tiếng để đi làm.);
+29|Unit 01 Danh từ A|学歴|がくれき|Học vấn, trình độ học vấn|Lý lịch (れき) học tập (がく).|学歴が高くても、実力があるかどうかはわからない。(Dù học vấn cao cũng chưa chắc có thực lực.);
+30|Unit 01 Danh từ A|給料|きゅうりょう|Tiền lương|Khoản tiền cung cấp (きゅう) làm phí sinh hoạt (りょう).|会社から給料をもらう。(Nhận lương từ công ty.)
+`);
+ADD_V(`
+31|Unit 01 Danh từ A|面接|めんせつ|Phỏng vấn|Gặp mặt (めん) trực tiếp (せつ).|きょう、会社の人との面接がある。(Hôm nay có buổi phỏng vấn với người của công ty.);
+32|Unit 01 Danh từ A|休憩|きゅうけい|Nghỉ giải lao|Nghỉ ngơi (きゅう) lấy hơi (けい).|ではここで、10分間の休憩です。(Vậy chúng ta nghỉ giải lao 10 phút tại đây.);
+33|Unit 01 Danh từ A|観光|かんこう|Tham quan, du lịch|Ngắm nhìn (かん) cảnh đẹp ánh sáng (こう).|先週、京都を観光してまわった。(Tuần trước tôi đã đi tham quan quanh Kyoto.);
+34|Unit 01 Danh từ A|帰国|きこく|Về nước|Quay trở về (き) đất nước (こく).|今度の正月には帰国するつもりだ。(Tết tới tôi dự định sẽ về nước.);
+35|Unit 01 Danh từ A|帰省|きせい|Về quê thăm gia đình|Trở về (き) thăm hỏi (せい) cha mẹ.|お盆にはふるさとに帰省する日本人が多い。(Vào lễ Obon nhiều người Nhật về quê thăm nhà.);
+36|Unit 01 Danh từ A|帰宅|きたく|Về nhà|Quay về (き) nhà ở (たく).|毎日忙しくて帰宅が遅い。(Ngày nào cũng bận nên về nhà muộn.);
+37|Unit 01 Danh từ A|参加|さんか|Tham gia|Tham (さん) dự và thêm vào (か).|ボランティア活動に参加する。(Tham gia hoạt động tình nguyện.);
+38|Unit 01 Danh từ A|出席|しゅっせき|Có mặt, tham dự|Xuất hiện (しゅっ) tại chỗ ngồi (せき).|ミーティングに出席する。(Tham dự cuộc họp.);
+39|Unit 01 Danh từ A|欠席|けっせき|Vắng mặt, nghỉ học|Thiếu vắng (けつ) tại chỗ ngồi (せき).|授業を欠席する。(Nghỉ học tiết học.);
+40|Unit 01 Danh từ A|遅刻|ちこく|Đến muộn, đi trễ|Chậm trễ (ち) so với thời khắc (こく).|寝坊して授業に遅刻する。(Ngủ quên nên đi học muộn.);
+41|Unit 01 Danh từ A|化粧|けしょう|Trang điểm|Hóa (け) trang điểm tô (しょう).|毎日、お化粧に何分ぐらいかけていますか。(Mỗi ngày bạn mất khoảng bao nhiêu phút trang điểm?);
+42|Unit 01 Danh từ A|計算|けいさん|Tính toán|Kế (けい) toán (さん) con số.|旅行にいくらかかるか計算する。(Tính toán xem chuyến du lịch tốn bao nhiêu tiền.);
+43|Unit 01 Danh từ A|計画|けいかく|Kế hoạch|Kế (けい) hoạch (かく) vạch ra sẵn.|来年の計画を立てる。(Lập kế hoạch cho năm tới.);
+44|Unit 01 Danh từ A|成功|せいこう|Thành công|Hoàn thành (せい) công trạng (こう).|実験に成功する。(Thí nghiệm thành công.);
+45|Unit 01 Danh từ A|失敗|しっぱい|Thất bại|Đánh mất (しつ) và thua cuộc (ぱい).|入試に失敗する。(Thi trượt kỳ thi tuyển sinh.);
+46|Unit 01 Danh từ A|準備|じゅんび|Chuẩn bị|Chuẩn (じゅん) bị (び) sẵn sàng.|会議の資料を準備する。(Chuẩn bị tài liệu cuộc họp.);
+47|Unit 01 Danh từ A|整理|せいり|Sắp xếp, dọn dẹp|Chỉnh đốn (せい) cho có trật tự hợp lý (り).|勉強の前に机の上を整理する。(Dọn dẹp bàn học trước khi học bài.);
+48|Unit 01 Danh từ A|注文|ちゅうもん|Đặt hàng, gọi món|Chú ý (ちゅう) ghi chép văn bản (もん) yêu cầu.|喫茶店でコーヒーを注文する。(Gọi cà phê ở quán nước.);
+49|Unit 01 Danh từ A|貯金|ちょきん|Tiết kiệm tiền, tiền gửi|Tích trữ (ちょ) tiền vàng (きん).|銀行にボーナスを貯金する。(Gửi tiết kiệm tiền thưởng vào ngân hàng.);
+50|Unit 01 Danh từ A|徹夜|てつや|Thức trắng đêm|Suốt (てつ) cả đêm (や).|徹夜で勉強する。(Thức trắng đêm để học bài.);
+51|Unit 01 Danh từ A|引っ越し|ひっこし|Chuyển nhà|Kéo (ひっ) vượt qua (こし) chỗ ở mới.|東京から横浜へ引っ越しする。(Chuyển nhà từ Tokyo sang Yokohama.);
+52|Unit 01 Danh từ A|身長|しんちょう|Chiều cao|Độ dài (ちょう) của cơ thể (しん).|兄は身長が高い。(Anh trai tôi có chiều cao tốt.);
+53|Unit 01 Danh từ A|体重|たいじゅう|Cân nặng|Trọng lượng (じゅう) của cơ thể (たい).|父の体重は60キロだ。(Cân nặng của bố tôi là 60 kg.);
+54|Unit 01 Danh từ A|けが|けが|Vết thương, bị thương|Ngã trầy xước gọi là けが.|転んで足にけがをした。(Bị ngã nên bị thương ở chân.);
+55|Unit 01 Danh từ A|会|かい|Buổi tiệc, hội họp|Hội (かい) tụ mọi người lại.|忘年会を開く。(Tổ chức tiệc tất niên.);
+56|Unit 01 Danh từ A|趣味|しゅみ|Sở thích, gu thẩm mỹ|Hứng thú (しゅ) và mùi vị (み) yêu thích.|趣味は読書です。(Sở thích của tôi là đọc sách.);
+57|Unit 01 Danh từ A|興味|きょうみ|Hứng thú, sự quan tâm|Hứng khởi (きょう) tìm hiểu mùi vị (み).|私は歴史に興味がある。(Tôi có hứng thú với lịch sử.);
+58|Unit 01 Danh từ A|思い出|おもいで|Kỷ niệm, hồi ức|Những suy nghĩ (おもい) bước ra (で) từ quá khứ.|子どものころの思い出。(Kỷ niệm thời thơ ấu.);
+59|Unit 01 Danh từ A|冗談|じょうだん|Câu nói đùa, chuyện đùa|Câu chuyện (だん) thừa thãi vui vẻ (じょう).|冗談を言ったら、みんなが本気にした。(Nói đùa mà mọi người tưởng thật.);
+60|Unit 01 Danh từ A|目的|もくてき|Mục đích|Đôi mắt (もく) nhắm thẳng hồng tâm (てき).|日本に来た目的は大学への入学だ。(Mục đích đến Nhật là để nhập học đại học.);
+61|Unit 01 Danh từ A|約束|やくそく|Lời hứa, cuộc hẹn|Giao ước (やく) ràng buộc (そく) hai người.|友達と映画を見る約束をした。(Tôi đã hẹn đi xem phim với bạn.);
+62|Unit 01 Danh từ A|おしゃべり|おしゃべり|Tán gẫu, nói chuyện phiếm|Nói (しゃべり) rôm rả suốt buổi.|カフェで友達とおしゃべりする。(Tán gẫu với bạn ở quán cà phê.);
+63|Unit 01 Danh từ A|遠慮|えんりょ|Ngại ngùng, khách sáo|Suy nghĩ (りょ) xa xôi (えん) nên ngại.|どうぞ遠慮しないで食べてください。(Xin đừng ngại, hãy ăn tự nhiên đi.);
+64|Unit 01 Danh từ A|我慢|がまん|Chịu đựng, nhẫn nhịn|Cái tôi (が) kiềm chế chậm lại (まん).|歯が痛いのを我慢する。(Chịu đựng cơn đau răng.);
+65|Unit 01 Danh từ A|迷惑|めいわく|Phiền phức, làm phiền|Làm người khác lạc lối (めい) và bối rối (わく).|ほかの人に迷惑をかけてはいけない。(Không được làm phiền người khác.);
+66|Unit 01 Danh từ A|希望|きぼう|Hy vọng, nguyện vọng|Mong mỏi (き) nhìn về tương lai (ぼう).|希望の大学に合格する。(Đỗ vào trường đại học mơ ước.);
+67|Unit 01 Danh từ A|夢|ゆめ|Giấc mơ, ước mơ|Buổi tối (夕) nhắm mắt (目) mơ mộng.|将来の夢は医者になることだ。(Ước mơ tương lai là trở thành bác sĩ.);
+68|Unit 01 Danh từ A|賛成|さんせい|Tán thành, đồng ý|Cùng góp sức (さん) làm nên việc (せい).|私はその意見に賛成です。(Tôi tán thành ý kiến đó.);
+69|Unit 01 Danh từ A|反対|はんたい|Phản đối, ngược lại|Quay ngược (はん) đối đầu (たい) lại.|父は私の留学に反対している。(Bố tôi đang phản đối việc tôi đi du học.);
+70|Unit 01 Danh từ A|想像|そうぞう|Tưởng tượng|Suy nghĩ (そう) ra hình tượng (ぞう) trong đầu.|10年後の自分を想像する。(Tưởng tượng bản thân 10 năm sau.);
+71|Unit 01 Danh từ A|努力|どりょく|Nỗ lực, cố gắng|Dùng sức lực (りょく) cố gắng hết mình (ど).|合格するために毎日努力する。(Nỗ lực mỗi ngày để thi đỗ.);
+72|Unit 01 Danh từ A|太陽|たいよう|Mặt trời|Khối ánh sáng dương (よう) to lớn (たい).|太陽が東から昇る。(Mặt trời mọc ở đằng đông.);
+73|Unit 01 Danh từ A|地球|ちきゅう|Trái đất|Quả cầu (きゅう) đất đai (ち).|地球は太陽の周りを回っている。(Trái đất quay quanh mặt trời.);
+74|Unit 01 Danh từ A|温度|おんど|Nhiệt độ|Mức độ (ど) ấm nóng (おん).|部屋の温度を25度にする。(Chỉnh nhiệt độ phòng thành 25 độ.);
+75|Unit 01 Danh từ A|湿度|しつど|Độ ẩm|Mức độ (ど) ẩm ướt (しつ).|日本は夏になると湿度が高くなる。(Ở Nhật vào mùa hè độ ẩm trở nên cao.);
+76|Unit 01 Danh từ A|湿気|しっけ|Hơi ẩm, khí ẩm|Hơi khí (け) ẩm ướt (しっ).|押し入れに湿気がたまる。(Hơi ẩm tích tụ trong tủ âm tường.);
+77|Unit 01 Danh từ A|梅雨|つゆ|Mùa mưa (tháng 6 ở Nhật)|Mùa mưa (雨) lúc quả mơ (梅) chín.|6月は梅雨の季節だ。(Tháng 6 là mùa mưa ngâu.);
+78|Unit 01 Danh từ A|かび|かび|Nấm mốc|Mùa mưa ẩm ướt dễ mọc かび (mốc).|パンにかびが生えた。(Bánh mì bị mọc mốc rồi.);
+79|Unit 01 Danh từ A|暖房|だんぼう|Máy sưởi, sưởi ấm|Làm ấm (だん) căn phòng (ぼう).|寒いので暖房をつける。(Vì lạnh nên bật máy sưởi.);
+80|Unit 01 Danh từ A|冷房|れいぼう|Máy lạnh, điều hòa mát|Làm lạnh (れい) căn phòng (ぼう).|夏は冷房がないと眠れない。(Mùa hè không có điều hòa thì không ngủ được.);
+81|Unit 01 Danh từ A|皮|かわ|Vỏ (cây, quả), da|Lớp bao bọc bên ngoài gọi là 皮.|りんごの皮をむく。(Gọt vỏ táo.);
+82|Unit 01 Danh từ A|缶|かん|Lon, hộp thiếc|Đọc giống chữ 'can' (lon nước).|空き缶はゴミ箱に捨ててください。(Hãy vứt lon rỗng vào thùng rác.);
+83|Unit 01 Danh từ A|画面|がめん|Màn hình|Bề mặt (めん) hiển thị hình ảnh (が).|パソコンの画面を長く見ると目が疲れる。(Nhìn màn hình máy tính lâu sẽ mỏi mắt.);
+84|Unit 01 Danh từ A|番組|ばんぐみ|Chương trình (tivi, radio)|Tổ hợp (ぐみ) các tiết mục theo số thứ tự (ばん).|好きなテレビ番組を見る。(Xem chương trình tivi yêu thích.);
+85|Unit 01 Danh từ A|記事|きじ|Bài báo, tin tức|Ghi chép (き) lại sự việc (じ).|新聞の記事を読む。(Đọc bài báo trên báo giấy.);
+86|Unit 01 Danh từ A|途中|とちゅう|Giữa đường, đang dở chừng|Ở khoảng giữa (ちゅう) con đường (と).|学校の途中で友達に会った。(Gặp bạn trên đường đến trường.);
+87|Unit 01 Danh từ A|暮れ|くれ|Cuối năm, lúc xế chiều|Lúc mặt trời lặn xuống (暮) cuối ngày/cuối năm.|年の暮れは何かと忙しい。(Cuối năm lúc nào cũng bận rộn.);
+88|Unit 01 Danh từ A|当時|とうじ|Lúc đó, thời bấy giờ|Đúng vào (とう) thời điểm (じ) ấy.|当時はまだ学生だった。(Lúc đó tôi vẫn còn là sinh viên.);
+89|Unit 01 Danh từ A|週間|しゅうかん|Khoảng thời gian (mấy) tuần|Khoảng (かん) một tuần (しゅう).|2週間ほど旅行に行きます。(Tôi sẽ đi du lịch khoảng 2 tuần.);
+90|Unit 01 Danh từ A|期間|きかん|Thời hạn, khoảng thời gian|Khoảng (かん) thời kỳ (き) quy định.|申し込みの期間は来週までだ。(Thời hạn đăng ký là đến tuần sau.);
+91|Unit 01 Danh từ A|期限|きげん|Kỳ hạn, hạn chót|Giới hạn (げん) thời kỳ (き).|レポートの提出期限を守る。(Tuân thủ hạn chót nộp báo cáo.);
+92|Unit 01 Danh từ A|学期|がっき|Học kỳ|Thời kỳ (き) học tập (がく).|来週から新学期が始まる。(Từ tuần sau học kỳ mới sẽ bắt đầu.);
+93|Unit 01 Danh từ A|朝寝坊|あさねぼう|Ngủ nướng buổi sáng|Buổi sáng (あさ) ngủ (ね) quá giờ.|日曜日はいつも朝寝坊する。(Chủ nhật lúc nào tôi cũng ngủ nướng.);
+94|Unit 01 Danh từ A|夜更かし|よふかし|Thức khuya|Làm cho đêm (よ) trở nên sâu/khuya (ふかし).|試験の前に夜更かしして勉強する。(Thức khuya học bài trước kỳ thi.);
+95|Unit 01 Danh từ A|留守|るす|Vắng nhà|Ở lại (る) trông giữ (す) nhà khi chủ đi vắng.|留守の間に友達が来たらしい。(Hình như bạn đã đến lúc tôi vắng nhà.);
+96|Unit 01 Danh từ A|留守番|るすばん|Trông nhà|Phiên trực (ばん) trông nhà lúc vắng chủ (るす).|母が買い物に行っている間、私が留守番をした。(Trong lúc mẹ đi mua sắm thì tôi trông nhà.);
+97|Unit 01 Danh từ A|正月|しょうがつ|Tết, tháng Giêng|Tháng (がつ) đầu tiên chính thức (しょう) của năm.|お正月に家族みんなで集まる。(Vào dịp Tết cả gia đình quây quần bên nhau.);
+98|Unit 01 Danh từ A|盆|ぼん|Lễ Vu Lan (Obon giữa tháng 8)|Ngày lễ cúng tổ tiên truyền thống ở Nhật.|お盆休みには田舎へ帰る。(Kỳ nghỉ lễ Obon tôi về quê.);
+99|Unit 01 Danh từ A|大みそか|おおみそか|Đêm giao thừa (31/12)|Ngày cuối cùng lớn nhất (大) của năm.|大みそかにそばを食べる習慣がある。(Có phong tục ăn mì Soba vào đêm giao thừa.);
+100|Unit 01 Danh từ A|祝日|しゅくじつ|Ngày lễ quốc gia|Ngày (じつ) chúc mừng (しゅく) của cả nước.|明日は祝日なので学校は休みだ。(Ngày mai là ngày lễ nên trường được nghỉ.);
+101|Unit 01 Danh từ A|平日|へいじつ|Ngày thường (Thứ 2 – Thứ 6)|Những ngày (じつ) bình thường (へい).|平日は毎日会社に行く。(Ngày thường tôi đến công ty mỗi ngày.);
+102|Unit 01 Danh từ A|日付|ひづけ|Ngày tháng (ghi trên giấy tờ)|Gắn (づけ) ngày (ひ) lên văn bản.|書類に日付を書く。(Viết ngày tháng vào tài liệu.);
+103|Unit 01 Danh từ A|日中|にっちゅう|Ban ngày|Ở khoảng giữa (ちゅう) của ngày (にち).|日中は暖かくて過ごしやすい。(Ban ngày trời ấm áp dễ chịu.);
+104|Unit 01 Danh từ A|日程|にってい|Lịch trình|Hành trình (てい) theo từng ngày (にち).|旅行の日程を決める。(Quyết định lịch trình chuyến du lịch.);
+105|Unit 01 Danh từ A|日帰り|ひがえり|Đi về trong ngày|Đi và quay về (がえり) ngay trong ngày (ひ).|箱根へ日帰り旅行に行く。(Đi du lịch về trong ngày tới Hakone.);
+106|Unit 01 Danh từ A|順序|じゅんじょ|Thứ tự, trình tự|Tuần tự (じゅん) theo thứ bậc (じょ).|順序よく並べてください。(Hãy xếp theo đúng thứ tự.);
+107|Unit 01 Danh từ A|時期|じき|Thời kỳ, mùa vụ|Thời điểm (じ) và kỳ hạn (き).|桜が咲く時期になった。(Đã đến mùa hoa anh đào nở.);
+108|Unit 01 Danh từ A|現在|げんざい|Hiện tại, bây giờ|Đang hiện hữu (げん) tại đây (ざい).|現在、東京に住んでいます。(Hiện tại tôi đang sống ở Tokyo.);
+109|Unit 01 Danh từ A|臨時|りんじ|Lâm thời, đột xuất, tăng cường|Tạm thời ứng phó lúc lâm sự (りんじ).|台風のため臨時電車が出た。(Vì bão nên có chuyến tàu tăng cường đột xuất.);
+110|Unit 01 Danh từ A|費用|ひよう|Chi phí|Khoản tiêu phí (ひ) dùng cho việc gì đó (よう).|留学にはたくさんの費用がかかる。(Du học tốn rất nhiều chi phí.);
+111|Unit 01 Danh từ A|定価|ていか|Giá niêm yết, giá cố định|Giá trị (か) đã được quy định cố định (てい).|この本は定価の2割引で買った。(Tôi mua cuốn sách này giảm 20% so với giá bìa.);
+112|Unit 01 Danh từ A|割引|わりびき|Giảm giá, chiết khấu|Chia phần (わり) và kéo giảm xuống (びき).|学生割引で映画を見る。(Xem phim với giá giảm cho sinh viên.);
+113|Unit 01 Danh từ A|おまけ|おまけ|Tặng kèm, khuyến mãi thêm|Mua hàng được tặng thêm miễn phí gọi là おまけ.|ジュースを買ったらおもちゃがおまけについた。(Mua nước ngọt thì được tặng kèm đồ chơi.);
+114|Unit 01 Danh từ A|無料|むりょう|Miễn phí|Không có (む) chi phí (りょう).|この美術館は子どもは無料だ。(Bảo tàng này miễn phí cho trẻ em.);
+115|Unit 01 Danh từ A|現金|げんきん|Tiền mặt|Tiền vàng (きん) hiện hữu ngay trước mắt (げん).|現金で支払う。(Thanh toán bằng tiền mặt.);
+116|Unit 01 Danh từ A|合計|ごうけい|Tổng cộng|Gộp lại (ごう) và tính toán (けい).|全部で合計5000円になります。(Tất cả tổng cộng hết 5000 yên.);
+117|Unit 01 Danh từ A|収入|しゅうにゅう|Thu nhập|Khoản thu (しゅう) nhập vào (にゅう) túi.|収入が増える。(Thu nhập tăng lên.);
+118|Unit 01 Danh từ A|支出|ししゅつ|Chi tiêu|Khoản chi (し) xuất ra (しゅつ) ngoài.|収入より支出のほうが多い。(Chi tiêu nhiều hơn cả thu nhập.);
+119|Unit 01 Danh từ A|予算|よさん|Ngân sách, dự toán|Tính toán (さん) trước (よ) số tiền.|旅行の予算を立てる。(Lập dự toán kinh phí cho chuyến du lịch.);
+120|Unit 01 Danh từ A|利益|りえき|Lợi nhuận, lợi ích|Điều có lợi (り) và có ích (えき).|会社に利益をもたらす。(Mang lại lợi nhuận cho công ty.)
+`);
+ADD_Q("u1_1","Unit 01: Trợ từ & Cụm từ","Điền trợ từ chuẩn theo đáp án sách","部下が上司（　）えんりょする。|に,を,で,と|0|上司に遠慮する (ngại ngùng với cấp trên);試験（　）合格する。|を,に,で,が|1|試験に合格する (thi đỗ kỳ thi);スポーツ大会（　）参加する。|を,と,に,で|2|大会に参加する (tham gia đại hội);私は田中さんの意見（　）賛成です。|を,に,で,と|1|意見に賛成する (tán thành ý kiến);私は歴史（　）興味（　）ある。|に・が,を・が,が・に,と・を|0|歴史に興味がある (có hứng thú với lịch sử)");
+ADD_V(`
+121|Unit 02 Danh từ B|景気|けいき|Tình hình kinh tế|Khung cảnh (けい) và không khí (き) buôn bán trên thị trường.|最近、景気がよくなってきた。(Gần đây tình hình kinh tế đã tốt lên.);
+122|Unit 02 Danh từ B|税金|ぜいきん|Tiền thuế|Tiền (きん) đóng thuế (ぜい) cho nhà nước.|税金を払う。(Đóng thuế.);
+123|Unit 02 Danh từ B|家賃|やちん|Tiền thuê nhà|Tiền công/phí (ちん) ở nhà (や).|毎月、家賃を振り込む。(Mỗi tháng chuyển khoản tiền thuê nhà.);
+124|Unit 02 Danh từ B|種類|しゅるい|Chủng loại, loại|Hạt giống (しゅ) và phân loại (るい).|この店にはいろいろな種類のパンがある。(Tiệm này có đủ các loại bánh mì.);
+125|Unit 02 Danh từ B|特徴|とくちょう|Đặc trưng, đặc điểm nổi bật|Điểm đặc biệt (とく) biểu trưng (ちょう) riêng.|この地方の料理にはどんな特徴がありますか。(Món ăn vùng này có đặc trưng gì?);
+126|Unit 02 Danh từ B|長所|ちょうしょ|Ưu điểm, điểm mạnh|Chỗ (しょ) dài/trội hơn (ちょう).|自分の長所と短所を知る。(Biết rõ ưu điểm và nhược điểm của bản thân.);
+127|Unit 02 Danh từ B|短所|たんしょ|Nhược điểm, điểm yếu|Chỗ (しょ) ngắn/kém hơn (たん).|短所を直すように努力する。(Nỗ lực sửa chữa nhược điểm.);
+128|Unit 02 Danh từ B|質|しつ|Chất lượng, phẩm chất|Chất (しつ) lượng bên trong sản phẩm.|値段は高いが、質がいい。(Giá đắt nhưng chất lượng tốt.);
+129|Unit 02 Danh từ B|量|りょう|Số lượng, khối lượng|Đo lường (りょう) nhiều hay ít.|食事の量を減らす。(Giảm lượng thức ăn.);
+130|Unit 02 Danh từ B|倍|ばい|Gấp đôi, bội số|Nhân lên (ばい - bội).|去年の倍の収入があった。(Thu nhập gấp đôi năm ngoái.);
+131|Unit 02 Danh từ B|半分|はんぶん|Một nửa|Chia làm nửa (はん) phần (ぶん).|ケーキを半分に分ける。(Chia chiếc bánh kem làm một nửa.);
+132|Unit 02 Danh từ B|割合|わりあい|Tỷ lệ|Phần chia (わり) hợp lại (あい) trên tổng số.|合格者の割合は30パーセントだ。(Tỷ lệ người thi đỗ là 30%.);
+133|Unit 02 Danh từ B|平均|へいきん|Trung bình, bình quân|San bằng (へい) cho đồng đều (きん).|クラスの平均点は75点だった。(Điểm trung bình của lớp là 75 điểm.);
+134|Unit 02 Danh từ B|差|さ|Sự chênh lệch, khác biệt|Khoảng cách chênh nhau gọi là 差.|男女の差がなくなってきた。(Sự chênh lệch nam nữ đang dần biến mất.);
+135|Unit 02 Danh từ B|違い|ちがい|Sự khác nhau|Khác biệt (ちがい) giữa hai vật.|二つの言葉の意味の違いを調べる。(Tra cứu sự khác nhau về nghĩa của hai từ.);
+136|Unit 02 Danh từ B|程度|ていど|Mức độ, trình độ|Mức (てい) độ (ど) vừa phải.|日常会話ができる程度の日本語力。(Năng lực tiếng Nhật ở mức giao tiếp hằng ngày.);
+137|Unit 02 Danh từ B|距離|きょり|Khoảng cách, cự ly|Cự (きょ) ly (り) giữa hai điểm.|駅から学校までの距離は2キロだ。(Khoảng cách từ ga đến trường là 2 km.);
+138|Unit 02 Danh từ B|幅|はば|Chiều rộng, bề ngang|Bề ngang của tấm vải/con đường.|この道路は幅が広い。(Con đường này có bề ngang rộng.);
+139|Unit 02 Danh từ B|奥|おく|Phía sâu bên trong|Đi sâu vào tận cùng bên trong.|部屋の奥に机がある。(Ở phía sâu trong phòng có cái bàn.);
+140|Unit 02 Danh từ B|表面|ひょうめん|Bề mặt|Mặt (めん) lộ ra bên ngoài (ひょう).|海の表面が光っている。(Bề mặt biển đang lấp lánh.);
+141|Unit 02 Danh từ B|裏|うら|Mặt sau, mặt trái|Phía khuất đằng sau đối lập với 表.|紙の裏に名前を書く。(Viết tên vào mặt sau tờ giấy.);
+142|Unit 02 Danh từ B|中身|なかみ|Ruột bên trong, nội dung|Phần thân (み) nằm ở bên trong (なか).|かばんの中身を見せる。(Cho xem đồ bên trong cặp.);
+143|Unit 02 Danh từ B|状態|じょうたい|Trạng thái, tình trạng|Hình thái (たい) và tình trạng (じょう) hiện tại.|病人の状態がよくなった。(Tình trạng của người bệnh đã tốt lên.);
+144|Unit 02 Danh từ B|状況|じょうきょう|Tình hình, hoàn cảnh|Tình cảnh (きょう) và hiện trạng (じょう) xung quanh.|現在の状況を説明する。(Giải thích tình hình hiện tại.);
+145|Unit 02 Danh từ B|事情|じじょう|Hoàn cảnh, lý do riêng|Sự việc (じ) và tình cảnh (じょう) cá nhân.|いろいろな事情があって国へ帰る。(Vì có nhiều hoàn cảnh riêng nên tôi về nước.);
+146|Unit 02 Danh từ B|原因|げんいん|Nguyên nhân|Nguồn gốc (げん) và nhân tố (いん) gây ra.|事故の原因を調べる。(Điều tra nguyên nhân vụ tai nạn.);
+147|Unit 02 Danh từ B|結果|けっか|Kết quả|Kết (けっ) trái/quả (か) sau cùng.|試験の結果を発表する。(Công bố kết quả kỳ thi.);
+148|Unit 02 Danh từ B|影響|えいきょう|Ảnh hưởng|Chiếc bóng (えい) và tiếng vang (きょう) tác động lại.|親の影響を受けて医者になった。(Chịu ảnh hưởng từ bố mẹ nên đã trở thành bác sĩ.);
+149|Unit 02 Danh từ B|効果|こうか|Hiệu quả, tác dụng|Công hiệu (こう) mang lại kết quả (か).|この薬はかぜに効果がある。(Thuốc này có hiệu quả với bệnh cảm.);
+150|Unit 02 Danh từ B|印象|いんしょう|Ấn tượng|Dấu ấn (いん) và hình tượng (しょう) đọng lại.|第一印象がとてもいい。(Ấn tượng đầu tiên rất tốt.);
+151|Unit 02 Danh từ B|記憶|きおく|Ký ức, trí nhớ|Ghi chép (き) lại trong tâm trí (おく).|子どものころの記憶が残っている。(Ký ức thời thơ ấu vẫn còn đọng lại.);
+152|Unit 02 Danh từ B|感情|かんじょう|Cảm xúc, tình cảm|Cảm nhận (かん) và tình cảm (じょう).|感情を顔に出さない。(Không bộc lộ cảm xúc ra nét mặt.);
+153|Unit 02 Danh từ B|性格|せいかく|Tính cách|Bản tính (せい) và tư cách (かく) con người.|彼は明るい性格だ。(Anh ấy có tính cách vui vẻ hòa đồng.);
+154|Unit 02 Danh từ B|態度|たいど|Thái độ|Dáng vẻ (たい) và mức độ (ど) cư xử.|店員の態度が悪くて腹が立った。(Thái độ nhân viên tệ nên tôi bực mình.);
+155|Unit 02 Danh từ B|礼儀|れいぎ|Lễ nghi, phép lịch sự|Lễ phép (れい) và nghi thức (ぎ).|礼儀正しい人。(Người lịch sự, đúng mực.);
+156|Unit 02 Danh từ B|文句|もんく|Lời phàn nàn, càm ràm|Câu chữ (もんく) trách móc.|文句ばかり言わないで働きなさい。(Đừng có suốt ngày phàn nàn nữa, làm việc đi.);
+157|Unit 02 Danh từ B|表情|ひょうじょう|Biểu cảm (nét mặt)|Tình cảm (じょう) biểu lộ (ひょう) ra khuôn mặt.|うれしい表情をする。(Tỏ vẻ mặt vui mừng.);
+158|Unit 02 Danh từ B|笑顔|えがお|Nụ cười, khuôn mặt cười|Khuôn mặt (がお) đang cười (え).|いつも笑顔で挨拶する。(Luôn chào hỏi với nụ cười trên môi.);
+159|Unit 02 Danh từ B|涙|なみだ|Nước mắt|Dòng nước (氵) rơi ra từ mắt (戻).|感動して涙が出た。(Cảm động đến rơi nước mắt.);
+160|Unit 02 Danh từ B|汗|あせ|Mồ hôi|Nước (氵) chảy ra khi vận động mạnh.|夏はたくさん汗をかく。(Mùa hè đổ rất nhiều mồ hôi.);
+161|Unit 02 Danh từ B|呼吸|こきゅう|Hô hấp, hơi thở|Thở ra (こ) và hít vào (きゅう).|深く呼吸する。(Hít thở sâu.);
+162|Unit 02 Danh từ B|命|いのち|Sinh mạng, mạng sống|Mạng sống quý giá của con người.|命を大切にする。(Trân trọng mạng sống.);
+163|Unit 02 Danh từ B|寿命|じゅみょう|Tuổi thọ|Mạng sống (みょう) kéo dài trường thọ (じゅ).|日本人は平均寿命が長い。(Người Nhật có tuổi thọ trung bình cao.);
+164|Unit 02 Danh từ B|健康|けんこう|Sức khỏe|Khỏe mạnh (けん) và bình an (こう).|健康のために毎日運動している。(Tập thể dục mỗi ngày vì sức khỏe.);
+165|Unit 02 Danh từ B|体調|たいちょう|Tình trạng sức khỏe, thể trạng|Sự điều hòa (ちょう) của cơ thể (たい).|きょうは体調が悪い。(Hôm nay tình trạng sức khỏe không tốt.);
+166|Unit 02 Danh từ B|症状|しょうじょう|Triệu chứng (bệnh)|Tình trạng (じょう) biểu hiện của chứng bệnh (しょう).|かぜの症状が出る。(Xuất hiện triệu chứng cảm cúm.);
+167|Unit 02 Danh từ B|食欲|しょくよく|Sự thèm ăn, cảm giác ngon miệng|Ham muốn (よく) ăn uống (しょく).|夏バテで食欲がない。(Mệt vì nắng nóng nên không thèm ăn.);
+168|Unit 02 Danh từ B|栄養|えいよう|Dinh dưỡng|Nuôi dưỡng (よう) cơ thể phát triển tươi tốt (えい).|栄養のバランスを考えて食べる。(Ăn uống cân bằng dinh dưỡng.);
+169|Unit 02 Danh từ B|睡眠|すいみん|Giấc ngủ|Ngủ (すい) nhắm mắt nghỉ ngơi (みん).|十分な睡眠をとる。(Ngủ đủ giấc.);
+170|Unit 02 Danh từ B|疲れ|つかれ|Sự mệt mỏi|Cảm giác rã rời sau khi làm việc.|旅行の疲れがまだ残っている。(Sự mệt mỏi của chuyến du lịch vẫn còn.);
+171|Unit 02 Danh từ B|ストレス|ストレス|Căng thẳng, stress|Từ mượn tiếng Anh: Stress.|仕事でストレスがたまる。(Tích tụ căng thẳng vì công việc.);
+172|Unit 02 Danh từ B|運動|うんどう|Vận động, tập thể dục|Vận chuyển (うん) và chuyển động (どう) cơ thể.|運動不足を解消する。(Giải quyết tình trạng thiếu vận động.);
+173|Unit 02 Danh từ B|体操|たいそう|Thể dục, bài tập thể dục|Rèn luyện (そう) cơ thể (たい).|朝起きてラジオ体操をする。(Sáng dậy tập thể dục theo đài.);
+174|Unit 02 Danh từ B|競争|きょうそう|Cạnh tranh, thi đua|Cùng nhau (きょう) tranh giành vị trí dẫn đầu (そう).|新商品の開発を競争する。(Cạnh tranh phát triển sản phẩm mới.);
+175|Unit 02 Danh từ B|試合|しあい|Trận đấu|Thử sức (し) đối đầu trực tiếp (あい).|サッカーの試合を見に行く。(Đi xem trận đấu bóng đá.);
+176|Unit 02 Danh từ B|勝負|しょうぶ|Thắng thua, trận đấu phân thắng bại|Thắng (しょう) và thua (ぶ).|最後の1分まで勝負がわからない。(Đến phút cuối cùng vẫn chưa biết thắng thua.);
+177|Unit 02 Danh từ B|応援|おうえん|Cổ vũ, ủng hộ|Đáp lời (おう) và hỗ trợ (えん) tinh thần.|スタジアムでチームを応援する。(Cổ vũ đội bóng ở sân vận động.);
+178|Unit 02 Danh từ B|拍手|はくしゅ|Vỗ tay|Vỗ nhịp (はく) bằng hai bàn tay (しゅ).|すばらしい演奏に拍手を送る。(Vỗ tay tán thưởng màn biểu diễn tuyệt vời.);
+179|Unit 02 Danh từ B|人気|にんき|Sự yêu thích, nổi tiếng|Khí chất (き) thu hút nhiều người (にん).|この店は若者に人気がある。(Quán này rất được giới trẻ yêu thích.);
+180|Unit 02 Danh từ B|評判|ひょうばん|Tiếng tăm, đánh giá của mọi người|Lời bình phẩm (ひょう) và phán xét (ばん) của dư luận.|あのレストランは料理がおいしいと評判だ。(Nhà hàng kia nổi tiếng là đồ ăn ngon.);
+181|Unit 02 Danh từ B|うわさ|うわさ|Tin đồn|Lời bàn tán truyền tai nhau.|二人が結婚するといううわさを聞いた。(Tôi nghe tin đồn hai người đó sắp kết hôn.);
+182|Unit 02 Danh từ B|秘密|ひみつ|Bí mật|Giữ kín (ひ) và che giấu kỹ (みつ).|これは二人だけの秘密にしよう。(Hãy giữ chuyện này làm bí mật của riêng hai đứa nhé.);
+183|Unit 02 Danh từ B|嘘|うそ|Lời nói dối|Điều không có thật.|嘘をついてはいけない。(Không được nói dối.);
+184|Unit 02 Danh từ B|真実|しんじつ|Sự thật, chân lý|Điều chân thật (しん) và xác thực (じつ).|真実を話す。(Nói ra sự thật.);
+185|Unit 02 Danh từ B|事実|じじつ|Sự thật, thực tế|Sự việc (じ) có thật ngoài đời (じつ).|それは事実と違う。(Điều đó khác với sự thật.);
+186|Unit 02 Danh từ B|現実|げんじつ|Hiện thực, thực tế|Thực tế (じつ) đang hiện hữu (げん).|現実を受け入れる。(Chấp nhận hiện thực.);
+187|Unit 02 Danh từ B|理想|りそう|Lý tưởng|Điều suy nghĩ (そう) hợp lẽ phải hoàn hảo (り).|理想と現実は違う。(Lý tưởng và thực tế khác nhau.);
+188|Unit 02 Danh từ B|意見|いけん|Ý kiến|Cách nhìn nhận (けん) và suy nghĩ (い).|会議で自分の意見を言う。(Nêu ý kiến của bản thân trong cuộc họp.);
+189|Unit 02 Danh từ B|考え|かんがえ|Suy nghĩ, quan điểm|Điều suy ngẫm trong đầu.|彼とは考えが合わない。(Tôi không hợp quan điểm với anh ấy.);
+190|Unit 02 Danh từ B|結論|けつろん|Kết luận|Bàn luận (ろん) đi đến chốt lại (けつ).|話し合いの結果、結論が出た。(Sau khi thảo luận đã đi đến kết luận.);
+191|Unit 02 Danh từ B|決定|けってい|Quyết định|Chốt lại (けつ) và ấn định (てい).|旅行の日程が決定した。(Lịch trình chuyến du lịch đã được quyết định.);
+192|Unit 02 Danh từ B|判断|はんだん|Phán đoán, quyết định|Phân tích (はん) và quyết đoán (だん).|状況を見て正しく判断する。(Nhìn tình hình để phán đoán chính xác.);
+193|Unit 02 Danh từ B|選択|せんたく|Sự lựa chọn|Tuyển chọn (せん) và lọc ra (たく).|正しい選択をする。(Đưa ra lựa chọn đúng đắn.);
+194|Unit 02 Danh từ B|解決|かいけつ|Giải quyết|Tháo gỡ (かい) và chốt dứt điểm (けつ).|問題を解決する。(Giải quyết vấn đề.);
+195|Unit 02 Danh từ B|対策|たいさく|Đối sách, biện pháp đối phó|Kế sách (さく) ứng phó (たい).|地震の対策を立てる。(Lập biện pháp đối phó động đất.);
+196|Unit 02 Danh từ B|方法|ほうほう|Phương pháp, cách thức|Phương hướng (ほう) và phép tắc (ほう).|いい方法を思いついた。(Tôi đã nghĩ ra một phương pháp hay.);
+197|Unit 02 Danh từ B|手段|しゅだん|Phương tiện, biện pháp|Cách thức (しゅ) và công đoạn (だん) thực hiện.|目的を達成するための手段。(Phương tiện để đạt được mục đích.);
+198|Unit 02 Danh từ B|工夫|くふう|Sự sáng tạo, tìm tòi cải tiến|Bỏ công sức (くふう) nghĩ cách làm hay hơn.|料理の味を工夫する。(Sáng tạo cải tiến hương vị món ăn.);
+199|Unit 02 Danh từ B|発見|はっけん|Phát hiện|Phát ra (はっ) và nhìn thấy (けん) điều mới.|新しい星を発見する。(Phát hiện ra ngôi sao mới.);
+200|Unit 02 Danh từ B|発明|はつめい|Phát minh|Phát ra (はっ) và làm sáng tỏ (めい) thứ chưa từng có.|エジソンは電球を発明した。(Edison đã phát minh ra bóng đèn điện.)
+`);
+ADD_Q("u2_1","Unit 02: Luyện tập Danh từ B","Cụm từ cố định và từ vựng Unit 02","自分の長所と（　）を知る。|たんしょ,けっかん,ふまん,しっぱい|0|長所 (ưu điểm) và 短所 (nhược điểm);この薬はかぜに（　）がある。|こうか,えいきょう,けっか,げんいん|0|効果がある (có hiệu quả/tác dụng);仕事でストレスが（　）。|たまる,ふえる,あがる,のびる|0|ストレスがたまる (tích tụ căng thẳng);（　）をついてはいけない。|うそ,ひみつ,うわさ,じょうだん|0|嘘をつく (nói dối);問題が（　）する。|かいけつ,けってい,はんだん,せんたく|0|問題が解決する (vấn đề được giải quyết)");
+ADD_V(`
+201|Unit 03 Danh từ C|実験|じっけん|Thí nghiệm|Kiểm tra (けん) thực tế (じつ).|理科の授業で実験をする。(Làm thí nghiệm trong giờ khoa học.);
+202|Unit 03 Danh từ C|調査|ちょうさ|Điều tra, khảo sát|Tìm hiểu (ちょう) và kiểm tra (さ).|アンケートで意識を調査する。(Khảo sát ý thức bằng bảng hỏi.);
+203|Unit 03 Danh từ C|研究|けんきゅう|Nghiên cứu|Mài giũa (けん) tìm tòi tận cùng (きゅう).|大学で日本の歴史を研究している。(Đang nghiên cứu lịch sử Nhật Bản ở đại học.);
+204|Unit 03 Danh từ C|発表|はっぴょう|Phát biểu, công bố|Phát ra (はっ) và biểu lộ (ぴょう) trước mọi người.|研究の成果を発表する。(Công bố thành quả nghiên cứu.);
+205|Unit 03 Danh từ C|報告|ほうこく|Báo cáo|Báo tin (ほう) và thông cáo (こく).|結果を上司に報告する。(Báo cáo kết quả cho cấp trên.);
+206|Unit 03 Danh từ C|連絡|れんらく|Liên lạc|Nối liền (れん) và gắn kết (らく).|着いたらすぐ連絡してください。(Khi nào tới nơi hãy liên lạc ngay nhé.);
+207|Unit 03 Danh từ C|相談|そうだん|Bàn bạc, thảo luận, tư vấn|Cùng nhau (そう) nói chuyện (だん).|進路について先生に相談する。(Tư vấn với thầy giáo về hướng đi tương lai.);
+208|Unit 03 Danh từ C|質問|しつもん|Câu hỏi, chất vấn|Hỏi han (もん) nội dung (しつ).|わからないことがあったら質問してください。(Nếu có gì không hiểu hãy đặt câu hỏi.);
+209|Unit 03 Danh từ C|返事|へんじ|Lời hồi đáp, trả lời|Đáp lại (へん) sự việc (じ).|名前を呼ばれたら元気よく返事をする。(Khi được gọi tên thì trả lời thật dõng dạc.);
+210|Unit 03 Danh từ C|あいさつ|あいさつ|Chào hỏi|Lời chào xã giao hằng ngày.|朝起きたら家族にあいさつする。(Sáng thức dậy chào hỏi gia đình.);
+211|Unit 03 Danh từ C|謝罪|しゃざい|Tạ lỗi, xin lỗi|Cảm tạ/xin lỗi (しゃ) về tội lỗi (ざい).|ミスを謝罪する。(Xin lỗi vì sai sót.);
+212|Unit 03 Danh từ C|感謝|かんしゃ|Cảm tạ, biết ơn|Cảm động (かん) và tạ ơn (しゃ).|両親に感謝の気持ちを伝える。(Truyền đạt lòng biết ơn tới bố mẹ.);
+213|Unit 03 Danh từ C|お礼|おれい|Lời cảm ơn, quà cảm ơn|Lễ nghĩa (れい) đáp lại ân tình.|助けてもらったお礼を言う。(Nói lời cảm ơn vì đã được giúp đỡ.);
+214|Unit 03 Danh từ C|お祝い|おいわい|Lời chúc mừng, quà mừng|Chúc tụng (いわい) dịp vui.|結婚のお祝いを贈る。(Tặng quà mừng đám cưới.);
+215|Unit 03 Danh từ C|お見舞い|おみまい|Thăm hỏi (người ốm)|Đến thăm (みまい) người bệnh.|入院中の友達のお見舞いに行く。(Đi thăm bạn đang nằm viện.);
+216|Unit 03 Danh từ C|招待|しょうたい|Mời (đến tiệc, nhà)|Vẫy gọi (しょう) và tiếp đãi (たい).|パーティーに友達を招待する。(Mời bạn đến dự tiệc.);
+217|Unit 03 Danh từ C|歓迎|かんげい|Hoan nghênh, chào đón|Vui mừng (かん) đón tiếp (げい).|新入生を歓迎する。(Chào đón tân sinh viên.);
+218|Unit 03 Danh từ C|案内|あんない|Hướng dẫn, dẫn đường|Đưa dẫn (あん) vào bên trong (ない).|京都の町を案内する。(Hướng dẫn tham quan phố Kyoto.);
+219|Unit 03 Danh từ C|紹介|しょうかい|Giới thiệu|Nối kết (しょう) và làm trung gian (かい).|友人にいい仕事を紹介してもらった。(Được bạn giới thiệu cho công việc tốt.);
+220|Unit 03 Danh từ C|説明|せつめい|Giải thích|Nói (せつ) cho sáng tỏ (めい).|使い方をわかりやすく説明する。(Giải thích cách dùng một cách dễ hiểu.);
+221|Unit 03 Danh từ C|表現|ひょうげん|Biểu hiện, diễn đạt|Bộc lộ (ひょう) ra hiện thực (げん).|気持ちを言葉で表現する。(Diễn đạt cảm xúc bằng lời nói.);
+222|Unit 03 Danh từ C|翻訳|ほんやく|Biên dịch, dịch thuật (văn bản)|Lật chuyển (ほん) và dịch nghĩa (やく).|日本の小説をベトナム語に翻訳する。(Dịch tiểu thuyết Nhật sang tiếng Việt.);
+223|Unit 03 Danh từ C|通訳|つうやく|Thông dịch, phiên dịch (nói)|Thông suốt (つう) lời dịch (やく).|会議で通訳をする。(Làm phiên dịch trong cuộc họp.);
+224|Unit 03 Danh từ C|会話|かいわ|Hội thoại, trò chuyện|Gặp gỡ (かい) và nói chuyện (わ).|日本語で日常会話ができる。(Có thể hội thoại hằng ngày bằng tiếng Nhật.);
+225|Unit 03 Danh từ C|議論|ぎろん|Tranh luận, thảo luận sôi nổi|Bàn bạc (ぎ) và luận điểm (ろん).|その問題について激しく議論した。(Đã tranh luận gay gắt về vấn đề đó.);
+226|Unit 03 Danh từ C|演説|えんぜつ|Diễn thuyết, phát biểu trước đám đông|Diễn giải (えん) và thuyết trình (ぜつ).|大勢の人の前で演説する。(Diễn thuyết trước đám đông.);
+227|Unit 03 Danh từ C|講義|こうぎ|Bài giảng (đại học)|Giảng giải (こう) ý nghĩa (ぎ).|大学の講義に出席する。(Tham dự bài giảng ở trường đại học.);
+228|Unit 03 Danh từ C|授業|じゅぎょう|Giờ học, tiết học|Truyền thụ (じゅ) kiến thức nghề nghiệp (ぎょう).|午前中は授業がある。(Buổi sáng có giờ học.);
+229|Unit 03 Danh từ C|予習|よしゅう|Chuẩn bị bài trước khi học|Học (しゅう) trước (よ).|明日の授業の予習をする。(Soạn bài cho tiết học ngày mai.);
+230|Unit 03 Danh từ C|復習|ふくしゅう|Ôn tập bài đã học|Lặp lại (ふく) việc học (しゅう).|習ったことをその日のうちに復習する。(Ôn lại những gì đã học ngay trong ngày.);
+231|Unit 03 Danh từ C|暗記|あんき|Học thuộc lòng|Ghi nhớ (き) trong đầu không cần nhìn (あん).|単語を暗記する。(Học thuộc lòng từ vựng.);
+232|Unit 03 Danh từ C|提出|ていしゅつ|Nộp (bài, tài liệu)|Đưa (てい) ra ngoài (しゅつ).|レポートを期限までに提出する。(Nộp báo cáo trước hạn chót.);
+233|Unit 03 Danh từ C|成績|せいせき|Thành tích, điểm số|Thành quả (せい) tích lũy được (せき).|試験の成績がよかった。(Thành tích kỳ thi rất tốt.);
+234|Unit 03 Danh từ C|評価|ひょうか|Đánh giá|Bình phẩm (ひょう) giá trị (か).|彼の仕事ぶりは高く評価されている。(Cách làm việc của anh ấy được đánh giá cao.);
+235|Unit 03 Danh từ C|賞|しょう|Giải thưởng|Phần thưởng (しょう) vinh danh.|コンクールで一等賞をとった。(Đoạt giải nhất trong cuộc thi.);
+236|Unit 03 Danh từ C|罰|ばつ|Hình phạt|Trừng phạt (ばつ) khi phạm lỗi.|規則を破ると罰を受ける。(Phá vỡ quy tắc sẽ bị phạt.);
+237|Unit 03 Danh từ C|規則|きそく|Quy tắc, nội quy|Quy định (き) và phép tắc (そく).|学校の規則を守る。(Tuân thủ nội quy nhà trường.);
+238|Unit 03 Danh từ C|法律|ほうりつ|Pháp luật|Phép tắc (ほう) và luật lệ (りつ).|法律に違反する。(Vi phạm pháp luật.);
+239|Unit 03 Danh từ C|権利|けんり|Quyền lợi|Quyền hạn (けん) và lợi ích (り).|選挙で投票する権利がある。(Có quyền bỏ phiếu trong bầu cử.);
+240|Unit 03 Danh từ C|義務|ぎむ|Nghĩa vụ|Việc làm (む) theo đạo nghĩa bắt buộc (ぎ).|国民には税金を納める義務がある。(Công dân có nghĩa vụ đóng thuế.);
+241|Unit 03 Danh từ C|責任|せきにん|Trách nhiệm|Trách cứ (せき) nhiệm vụ (にん) được giao.|自分の行動に責任を持つ。(Chịu trách nhiệm với hành động của mình.);
+242|Unit 03 Danh từ C|自由|じゆう|Tự do|Tự (じ) mình làm theo ý muốn (ゆう).|休日は自由に過ごす。(Ngày nghỉ trôi qua một cách tự do thoải mái.);
+243|Unit 03 Danh từ C|平等|びょうどう|Bình đẳng|Ngang bằng (びょう) đồng đều (どう).|すべての人は平等だ。(Tất cả mọi người đều bình đẳng.);
+244|Unit 03 Danh từ C|平和|へいわ|Hòa bình|Bình yên (へい) và hòa thuận (わ).|世界の平和を願う。(Cầu mong hòa bình thế giới.);
+245|Unit 03 Danh từ C|戦争|せんそう|Chiến tranh|Đánh trận (せん) tranh giành (そう).|二度と戦争を起こしてはいけない。(Không bao giờ được để xảy ra chiến tranh lần nữa.);
+246|Unit 03 Danh từ C|事件|じけん|Vụ án, sự cố nghiêm trọng|Sự việc (じ) kiện cáo (けん).|大きな事件が起きた。(Đã xảy ra một vụ án lớn.);
+247|Unit 03 Danh từ C|事故|じこ|Tai nạn|Sự việc (じ) ngoài ý muốn cũ kỹ (こ).|交通事故に気をつける。(Cẩn thận tai nạn giao thông.);
+248|Unit 03 Danh từ C|犯罪|はんざい|Tội phạm, hành vi phạm tội|Phạm (はん) tội lỗi (ざい).|犯罪を防ぐ。(Ngăn chặn tội phạm.);
+249|Unit 03 Danh từ C|被害|ひがい|Thiệt hại|Chịu đựng (ひ) tổn hại (がい).|台風で大きな被害が出た。(Thiệt hại lớn đã xảy ra do bão.);
+250|Unit 03 Danh từ C|災害|さいがい|Thiên tai, thảm họa|Tai ương (さい) gây hại (がい).|地震などの災害に備える。(Chuẩn bị đề phòng thiên tai như động đất.);
+251|Unit 03 Danh từ C|避難|ひなん|Lánh nạn, sơ tán|Tránh né (ひ) hoạn nạn (なん).|安全な場所に避難する。(Sơ tán đến nơi an toàn.);
+252|Unit 03 Danh từ C|救助|きゅうじょ|Cứu trợ, giải cứu|Cứu vớt (きゅう) và giúp đỡ (じょ).|山で遭難した人を救助する。(Giải cứu người gặp nạn trên núi.);
+253|Unit 03 Danh từ C|危険|きけん|Nguy hiểm|Nguy cơ (き) hiểm trở (けん).|夜道の一人歩きは危険だ。(Đi bộ một mình đường tối rất nguy hiểm.);
+254|Unit 03 Danh từ C|安全|あんぜん|An toàn|Bình an (あん) trọn vẹn (ぜん).|安全を確認してから渡る。(Xác nhận an toàn rồi mới băng qua đường.);
+255|Unit 03 Danh từ C|注意|ちゅうい|Chú ý, cẩn thận|Tập trung (ちゅう) ý thức (い).|車に注意して歩く。(Đi bộ chú ý xe cộ.);
+256|Unit 03 Danh từ C|油断|ゆだん|Chủ quan, lơ là|Đổ dầu (ゆ) làm đứt mạch tập trung (だん).|試験に合格するまで油断してはいけない。(Không được chủ quan cho đến khi thi đỗ.);
+257|Unit 03 Danh từ C|記憶|きおく|Ký ức, trí nhớ|Ghi chép (き) lại trong tâm trí (おく).|子どものころの記憶。(Ký ức thời thơ ấu.);
+258|Unit 03 Danh từ C|常識|じょうしき|Kiến thức phổ thông, lẽ thường tình|Sự hiểu biết (しき) thông thường (じょう).|そんなことは常識だ。(Chuyện đó là lẽ thường tình rồi.);
+259|Unit 03 Danh từ C|知識|ちしき|Kiến thức, tri thức|Sự hiểu biết (しき) trí tuệ (ち).|読書をして知識を増やす。(Đọc sách để tăng thêm kiến thức.);
+260|Unit 03 Danh từ C|経験|けいけん|Kinh nghiệm, trải nghiệm|Trải qua (けい) thực tế kiểm chứng (けん).|いろいろな経験を積む。(Tích lũy nhiều kinh nghiệm.);
+261|Unit 03 Danh từ C|技術|ぎじゅつ|Kỹ thuật, tay nghề|Tài nghệ (ぎ) và phương thuật (じゅつ).|日本の自動車技術は世界一だ。(Kỹ thuật ô tô của Nhật đứng nhất thế giới.);
+262|Unit 03 Danh từ C|能力|のうりょく|Năng lực, khả năng|Khả năng (のう) và sức lực (りょく).|語学の能力を生かす。(Phát huy năng lực ngoại ngữ.);
+263|Unit 03 Danh từ C|実力|じつりょく|Thực lực|Sức lực (りょく) thực sự (じつ).|試合で実力を発揮する。(Phát huy thực lực trong trận đấu.);
+264|Unit 03 Danh từ C|努力|どりょく|Nỗ lực|Dùng sức lực (りょく) cố gắng (ど).|毎日の努力が大切だ。(Nỗ lực mỗi ngày rất quan trọng.);
+265|Unit 03 Danh từ C|自信|じしん|Sự tự tin|Tin tưởng (しん) vào bản thân (じ).|自分にもっと自信を持ちなさい。(Hãy tự tin vào bản thân hơn nữa.);
+266|Unit 03 Danh từ C|信用|しんよう|Sự tín nhiệm, tin cậy|Tin tưởng (しん) và trọng dụng (よう).|彼はみんなから信用されている。(Anh ấy được mọi người tín nhiệm.);
+267|Unit 03 Danh từ C|信頼|しんらい|Sự tin tưởng, cậy nhờ|Tin tưởng (しん) và nương tựa (らい).|二人の間には強い信頼関係がある。(Giữa hai người có mối quan hệ tin cậy sâu sắc.);
+268|Unit 03 Danh từ C|尊敬|そんけい|Tôn kính, kính trọng|Tôn sùng (そん) và kính nể (けい).|先生を心から尊敬している。(Tôn kính thầy giáo từ tận đáy lòng.);
+269|Unit 03 Danh từ C|憧れ|あこがれ|Sự ngưỡng mộ, khao khát|Hướng trái tim về điều đẹp đẽ.|先輩は私の憧れの人だ。(Tiền bối là người tôi ngưỡng mộ.);
+270|Unit 03 Danh từ C|満足|まんぞく|Sự hài lòng, mãn nguyện|Đầy đủ (まん) trọn vẹn (ぞく).|今の生活に満足している。(Hài lòng với cuộc sống hiện tại.);
+271|Unit 03 Danh từ C|不満|ふまん|Sự bất mãn, không hài lòng|Không (ふ) đầy đủ trọn vẹn (まん).|給料に不満がある。(Có sự bất mãn về tiền lương.);
+272|Unit 03 Danh từ C|不安|ふあん|Sự bất an, lo lắng|Không (ふ) bình an (あん).|将来のことが不安だ。(Lo lắng về chuyện tương lai.);
+273|Unit 03 Danh từ C|心配|しんぱい|Lo lắng|Tâm trí (しん) phân tán (ぱい) lo âu.|親に心配をかける。(Làm bố mẹ lo lắng.);
+274|Unit 03 Danh từ C|安心|あんしん|Yên tâm|Tâm trí (しん) bình an (あん).|無事を聞いて安心した。(Nghe tin bình an nên đã yên tâm.);
+275|Unit 03 Danh từ C|緊張|きんちょう|Căng thẳng, hồi hộp|Siết chặt (きん) kéo căng (ちょう) thần kinh.|スピーチの前はとても緊張する。(Trước khi phát biểu rất hồi hộp căng thẳng.);
+276|Unit 03 Danh từ C|感動|かんどう|Cảm động|Cảm nhận (かん) rung động (どう) con tim.|その映画を見て深く感動した。(Xem bộ phim đó đã vô cùng cảm động.);
+277|Unit 03 Danh từ C|感激|かんげき|Cảm kích, xúc động mạnh|Cảm nhận (かん) kích động (げき) sâu sắc.|温かい言葉に感激した。(Cảm kích trước những lời nói ấm áp.);
+278|Unit 03 Danh từ C|後悔|こうかい|Hối hận, hối tiếc|Sau này (こう) mới ăn năn (かい).|あとで後悔しないように今がんばる。(Cố gắng ngay bây giờ để sau này không hối hận.);
+279|Unit 03 Danh từ C|反省|はんせい|Tự kiểm điểm, suy ngẫm lại|Quay lại (はん) tự xem xét bản thân (せい).|自分の失敗を反省する。(Tự kiểm điểm lại thất bại của bản thân.);
+280|Unit 03 Danh từ C|我慢|がまん|Chịu đựng, nhẫn nhịn|Kiềm chế cái tôi (が) chậm lại (まん).|暑さを我慢する。(Chịu đựng cái nóng.)
+`);
+ADD_Q("u3_1","Unit 03: Luyện tập Danh từ C (201–280)","Từ vựng giao tiếp, học tập & cảm xúc","レポートを期限までに（　）する。|ていしゅつ,はっぴょう,ほうこく,れんらく|0|レポートを提出する (nộp báo cáo);自分の行動に（　）を持つ。|せきにん,けんり,ぎむ,じゆう|0|責任を持つ (chịu trách nhiệm);親に（　）をかける。|しんぱい,あんしん,ふあん,まんぞく|0|心配をかける (làm ai lo lắng);先生を心から（　）している。|そんけい,しんよう,しんらい,かんしゃ|0|尊敬する (tôn kính);あとで（　）しないように勉強する。|こうかい,はんせい,きんちょう,かんどう|0|後悔する (hối hận)");
+ADD_V(`
+281|Unit 04 Động từ A|増える|ふえる|Tăng lên (tự động từ)|Số lượng tự nâng cao thêm.|人口が増える。(Dân số tăng lên.);
+282|Unit 04 Động từ A|増やす|ふやす|Làm tăng lên (tha động từ)|Tác động làm cho nhiều thêm.|貯金を増やす。(Làm tăng tiền tiết kiệm.);
+283|Unit 04 Động từ A|減る|へる|Giảm đi (tự động từ)|Số lượng tự ít đi.|体重が減る。(Cân nặng giảm đi.);
+284|Unit 04 Động từ A|減らす|へらす|Làm giảm đi (tha động từ)|Tác động bớt đi.|食事の量を減らす。(Giảm lượng thức ăn.);
+285|Unit 04 Động từ A|上がる|あがる|Tăng lên, đi lên (tự động từ)|Tự hướng lên cao.|物価が上がる。(Giá cả leo thang.);
+286|Unit 04 Động từ A|上げる|あげる|Nâng lên, đưa lên (tha động từ)|Dùng tay hoặc lực nâng lên.|手を上げる。(Giơ tay lên.);
+287|Unit 04 Động từ A|下がる|さがる|Giảm xuống, hạ xuống (tự động từ)|Tự tụt xuống thấp.|熱が下がる。(Cơn sốt hạ xuống.);
+288|Unit 04 Động từ A|下げる|さげる|Hạ xuống, cúi xuống (tha động từ)|Tác động làm thấp xuống.|頭を下げる。(Cúi đầu chào/xin lỗi.);
+289|Unit 04 Động từ A|伸びる|のびる|Dài ra, phát triển (tự động từ)|Tự vươn dài thêm.|背が伸びる。(Chiều cao tăng lên/cao lên.);
+290|Unit 04 Động từ A|伸ばす|のばす|Kéo dài ra, phát huy (tha động từ)|Chủ động kéo dài hoặc phát triển.|能力を伸ばす。(Phát huy năng lực.);
+291|Unit 04 Động từ A|縮む|ちぢむ|Co lại, ngắn lại (tự động từ)|Tự thu nhỏ kích thước lại.|セーターが洗濯で縮む。(Áo len bị co lại khi giặt.);
+292|Unit 04 Động từ A|縮める|ちぢめる|Thu ngắn lại, rút ngắn (tha động từ)|Chủ động làm ngắn khoảng cách/thời gian.|距離を縮める。(Rút ngắn khoảng cách.);
+293|Unit 04 Động từ A|広がる|ひろがる|Mở rộng, lan rộng (tự động từ)|Tự trải rộng ra xung quanh.|うわさが広がる。(Tin đồn lan rộng.);
+294|Unit 04 Động từ A|広げる|ひろげる|Mở rộng, trải ra (tha động từ)|Chủ động mở rộng diện tích/kiến thức.|視野を広げる。(Mở rộng tầm nhìn.);
+295|Unit 04 Động từ A|深まる|ふかまる|Sâu sắc thêm (tự động từ)|Tình cảm/hiểu biết tự sâu đậm hơn.|理解が深まる。(Sự thấu hiểu sâu sắc thêm.);
+296|Unit 04 Động từ A|深める|ふかめる|Làm sâu sắc thêm (tha động từ)|Chủ động đào sâu suy nghĩ/quan hệ.|交流を深める。(Làm sâu sắc thêm sự giao lưu.);
+297|Unit 04 Động từ A|高まる|たかまる|Nâng cao, dâng trào (tự động từ)|Cảm xúc/sự quan tâm tự cao lên.|関心が高まる。(Sự quan tâm dâng cao.);
+298|Unit 04 Động từ A|高める|たかめる|Nâng cao (tha động từ)|Chủ động trau dồi nâng cao chất lượng.|実力を高める。(Nâng cao thực lực.);
+299|Unit 04 Động từ A|強まる|つよまる|Mạnh lên (tự động từ)|Gió/mưa tự mạnh dữ dội hơn.|風が強まる。(Gió mạnh lên.);
+300|Unit 04 Động từ A|強める|つよめる|Làm mạnh thêm, nhấn mạnh (tha động từ)|Chủ động tăng cường lực.|主張を強める。(Nhấn mạnh chủ trương.);
+301|Unit 04 Động từ A|弱まる|よわまる|Yếu đi (tự động từ)|Cơn bão/cơn đau tự dịu yếu đi.|雨が弱まる。(Mưa ngớt/yếu dần.);
+302|Unit 04 Động từ A|弱める|よわめる|Làm yếu đi, giảm bớt (tha động từ)|Chủ động vặn nhỏ lửa/lực.|火を弱める。(Vặn nhỏ lửa đi.);
+303|Unit 04 Động từ A|温まる|あたたまる|Ấm lên (tự động từ)|Cơ thể/căn phòng tự ấm lên.|体が温まる。(Cơ thể ấm lên.);
+304|Unit 04 Động từ A|温める|あたためる|Hâm nóng, làm ấm (tha động từ)|Dùng lò vi sóng/lửa làm nóng.|スープを温める。(Hâm nóng súp.);
+305|Unit 04 Động từ A|冷める|さめる|Nguội đi (tự động từ)|Đồ ăn/tình cảm tự nguội lạnh.|料理が冷める。(Món ăn bị nguội mất rồi.);
+306|Unit 04 Động từ A|冷ます|さます|Làm nguội (tha động từ)|Chủ động để cho bớt nóng.|お茶を冷ます。(Làm nguội trà.);
+307|Unit 04 Động từ A|冷える|ひえる|Lạnh đi, nhiễm lạnh (tự động từ)|Thời tiết/tay chân tự lạnh cóng.|足が冷える。(Chân bị lạnh.);
+308|Unit 04 Động từ A|冷やす|ひやす|Làm lạnh, ướp lạnh (tha động từ)|Cho vào tủ lạnh làm mát.|ビールを冷やす。(Ướp lạnh bia.);
+309|Unit 04 Động từ A|凍る|こおる|Đóng băng (tự động từ)|Nước tự đông cứng thành đá.|湖が凍る。(Mặt hồ đóng băng.);
+310|Unit 04 Động từ A|凍らす|こおらす|Làm đông đá (tha động từ)|Cho vào ngăn đá làm đông cứng.|水を凍らす。(Làm đông đá nước.);
+311|Unit 04 Động từ A|溶ける|とける|Tan chảy, hòa tan (tự động từ)|Đá/tuyết tự tan ra nước.|雪が溶ける。(Tuyết tan.);
+312|Unit 04 Động từ A|溶かす|とかす|Làm tan chảy, hòa tan (tha động từ)|Khuấy cho tan đường/bơ.|砂糖を水に溶かす。(Hòa tan đường vào nước.);
+313|Unit 04 Động từ A|乾く|かわく|Khô ráo (tự động từ)|Quần áo/cổ họng tự khô.|洗濯物が乾く。(Đồ giặt đã khô.);
+314|Unit 04 Động từ A|乾かす|かわかす|Làm khô, sấy khô (tha động từ)|Dùng máy sấy làm khô tóc.|髪を乾かす。(Sấy khô tóc.);
+315|Unit 04 Động từ A|濡れる|ぬれる|Bị ướt (tự động từ)|Dính nước mưa làm ướt người.|雨に濡れる。(Bị ướt mưa.);
+316|Unit 04 Động từ A|濡らす|ぬらす|Làm ướt (tha động từ)|Chủ động nhúng nước làm ướt.|タオルを濡らす。(Làm ướt khăn bông.);
+317|Unit 04 Động từ A|汚れる|よごれる|Bị bẩn (tự động từ)|Quần áo tự dính vết bẩn.|服が汚れる。(Quần áo bị bẩn.);
+318|Unit 04 Động từ A|汚す|よごす|Làm bẩn (tha động từ)|Chủ động vấy bẩn ra ngoài.|部屋を汚す。(Làm bẩn phòng.);
+319|Unit 04 Động từ A|壊れる|こわれる|Bị hỏng, vỡ (tự động từ)|Máy móc tự trục trặc hư hỏng.|パソコンが壊れる。(Máy tính bị hỏng.);
+320|Unit 04 Động từ A|壊す|こわす|Làm hỏng, phá vỡ (tha động từ)|Tác động làm hư hại.|お腹を壊す。(Bị đau bụng/hỏng bụng.);
+321|Unit 04 Động từ A|割れる|われる|Bị vỡ, nứt (tự động từ)|Kính/cốc thủy tinh tự rơi vỡ.|コップが割れる。(Cái cốc bị vỡ.);
+322|Unit 04 Động từ A|割る|わる|Làm vỡ, đập vỡ, chia (tha động từ)|Đập vỡ trứng hoặc chia số.|卵を割る。(Đập vỡ quả trứng.);
+323|Unit 04 Động từ A|折れる|おれる|Bị gãy, gấp lại (tự động từ)|Cành cây/xương tự gãy đôi.|枝が折れる。(Cành cây bị gãy.);
+324|Unit 04 Động từ A|折る|おる|Bẻ gãy, gấp giấy (tha động từ)|Gấp hạc giấy hoặc bẻ đôi.|紙を折る。(Gấp giấy.);
+325|Unit 04 Động từ A|破れる|やぶれる|Bị rách (tự động từ)|Giấy/túi nilon tự rách toạc.|紙が破れる。(Tờ giấy bị rách.);
+326|Unit 04 Động từ A|破る|やぶる|Xé rách, phá vỡ lời hứa (tha động từ)|Xé giấy hoặc thất hứa.|約束を破る。(Thất hứa/phá vỡ lời hứa.);
+327|Unit 04 Động từ A|曲がる|まがる|Cong, rẽ (tự động từ)|Đường cong hoặc rẽ ở ngã tư.|角を右に曲がる。(Rẽ phải ở góc đường.);
+328|Unit 04 Động từ A|曲げる|まげる|Uốn cong, bẻ cong (tha động từ)|Gập đầu gối/khuỷu tay.|ひざを曲げる。(Gập đầu gối.);
+329|Unit 04 Động từ A|外れる|はずれる|Bị tuột, trật, trượt (tự động từ)|Cúc áo tuột hoặc đoán trật.|ボタンが外れる。(Cúc áo bị tuột.);
+330|Unit 04 Động từ A|外す|はずす|Tháo ra, rời chỗ (tha động từ)|Tháo kính hoặc rời bàn làm việc.|眼鏡を外す。(Tháo kính ra.);
+331|Unit 04 Động từ A|揺れる|ゆれる|Rung lắc, đung đưa (tự động từ)|Nhà rung khi động đất.|地震で家が揺れる。(Nhà rung lắc vì động đất.);
+332|Unit 04 Động từ A|揺らす|ゆらす|Làm rung lắc, đung đưa (tha động từ)|Lắc nhẹ cành cây/nôi.|体を揺らす。(Đung đưa cơ thể.);
+333|Unit 04 Động từ A|流れる|ながれる|Chảy, trôi qua (tự động từ)|Dòng sông chảy hoặc thời gian trôi.|川が流れる。(Dòng sông chảy.);
+334|Unit 04 Động từ A|流す|ながす|Xả nước, làm trôi, phát nhạc (tha động từ)|Xả nước bồn rửa hoặc rơi nước mắt.|涙を流す。(Rơi nước mắt.);
+335|Unit 04 Động từ A|沈む|しずむ|Chìm xuống, lặn xuống (tự động từ)|Mặt trời lặn hoặc tàu chìm.|太陽が沈む。(Mặt trời lặn.);
+336|Unit 04 Động từ A|沈める|しずめる|Đánh chìm, nhấn chìm (tha động từ)|Dìm vật xuống đáy nước.|船を沈める。(Đánh chìm con tàu.);
+337|Unit 04 Động từ A|浮かぶ|うかぶ|Nổi lên, nảy ra ý tưởng (tự động từ)|Ý tưởng hay chợt hiện ra trong đầu.|いい考えが浮かぶ。(Nảy ra ý tưởng hay.);
+338|Unit 04 Động từ A|浮かべる|うかべる|Thả nổi, nở nụ cười (tha động từ)|Thả thuyền lên mặt nước hoặc nở nụ cười.|笑顔を浮かべる。(Nở nụ cười trên môi.);
+339|Unit 04 Động từ A|集まる|あつまる|Tập trung lại (tự động từ)|Mọi người tự tụ họp về quảng trường.|駅前に人が集まる。(Mọi người tập trung trước nhà ga.);
+340|Unit 04 Động từ A|集める|あつめる|Thu thập, sưu tầm (tha động từ)|Sưu tầm tem hoặc thu thập thông tin.|切手を集める。(Sưu tầm tem.);
+341|Unit 04 Động từ A|混ざる|まざる|Bị lẫn vào, trộn lẫn (tự động từ)|Tạp chất tự lẫn vào bên trong.|ゴミが混ざる。(Rác bị lẫn vào.);
+342|Unit 04 Động từ A|混ぜる|まぜる|Trộn đều, khuấy đều (tha động từ)|Trộn bột làm bánh.|材料をよく混ぜる。(Trộn đều nguyên liệu.);
+343|Unit 04 Động từ A|分かれる|わかれる|Chia ra, tách ra (tự động từ)|Con đường tự rẽ làm hai nhánh.|道が二つに分かれる。(Con đường chia làm hai ngả.);
+344|Unit 04 Động từ A|分ける|わける|Chia ra, phân loại (tha động từ)|Chia bánh cho các bạn.|ケーキを分ける。(Chia bánh kem.);
+345|Unit 04 Động từ A|離れる|はなれる|Rời xa, cách xa (tự động từ)|Khoảng cách giữa hai nơi cách xa nhau.|駅から離れた家。(Ngôi nhà cách xa nhà ga.);
+346|Unit 04 Động từ A|離す|はなす|Tách rời ra (tha động từ)|Tách hai đứa trẻ đang cãi nhau ra.|手を離す。(Buông tay ra.);
+347|Unit 04 Động từ A|ぶつかる|ぶつかる|Va chạm, đâm sầm vào|Tự va vào cột điện hoặc trùng lịch.|車にぶつかる。(Va chạm với xe ô tô.);
+348|Unit 04 Động từ A|ぶつける|ぶつける|Đập vào, làm va vào|Vô ý đập đầu vào cạnh bàn.|頭を壁にぶつける。(Đập đầu vào tường.);
+349|Unit 04 Động từ A|こぼれる|こぼれる|Bị tràn, đổ ra ngoài (tự động từ)|Nước đầy ly tự tràn ra bàn.|水がこぼれる。(Nước bị đổ/tràn ra.);
+350|Unit 04 Động từ A|こぼす|こぼす|Làm đổ, làm tràn (tha động từ)|Lỡ tay làm đổ cà phê.|コーヒーをこぼす。(Làm đổ cà phê.);
+351|Unit 04 Động từ A|倒れる|たおれる|Bị đổ, ngã quỵ (tự động từ)|Cây đổ vì bão hoặc ngất xỉu.|台風で木が倒れる。(Cây bị đổ vì bão.);
+352|Unit 04 Động từ A|倒す|たおす|Đánh đổ, hạ gục (tha động từ)|Đẩy ngã hoặc đánh bại đối thủ.|相手を倒す。(Đánh bại đối thủ.);
+353|Unit 04 Động từ A|落ちる|おちる|Rơi xuống, rớt thi (tự động từ)|Lá vàng rơi hoặc thi trượt.|試験に落ちる。(Thi trượt kỳ thi.);
+354|Unit 04 Động từ A|落とす|おとす|Làm rơi, đánh mất (tha động từ)|Đánh rơi ví tiền trên đường.|財布を落とす。(Đánh rơi ví tiền.);
+355|Unit 04 Động từ A|残る|のこる|Còn lại, sót lại (tự động từ)|Thức ăn vẫn còn thừa trên đĩa.|料理が残る。(Đồ ăn vẫn còn thừa.);
+356|Unit 04 Động từ A|残す|のこす|Để lại, chừa lại (tha động từ)|Ăn không hết nên để thừa lại.|ご飯を残す。(Ăn thừa cơm.);
+357|Unit 04 Động từ A|助かる|たすかる|Được cứu, đỡ vất vả (tự động từ)|Thoát nạn hoặc được giúp đỡ kịp lúc.|手伝ってもらって助かる。(Được giúp đỡ nên đỡ vất vả hẳn.);
+358|Unit 04 Động từ A|助ける|たすける|Cứu giúp, giúp đỡ (tha động từ)|Cứu người đuối nước hoặc giúp bạn.|困っている人を助ける。(Giúp đỡ người đang gặp khó khăn.);
+359|Unit 04 Động từ A|見つかる|みつかる|Được tìm thấy (tự động từ)|Chìa khóa bị mất tự nhiên tìm thấy.|鍵が見つかる。(Tìm thấy chìa khóa rồi.);
+360|Unit 04 Động từ A|見つける|みつける|Tìm thấy, phát hiện ra (tha động từ)|Chủ động tìm ra lỗi sai/công việc.|仕事を見つける。(Tìm thấy việc làm.)
+`);
+ADD_Q("u4_1","Unit 04: Cặp Tự động từ & Tha động từ","Phân biệt chuẩn xác cặp động từ N3 hay ra thi","ドアが（　）いるので、閉めてください。|あいて,あけて,しまる,しめる|0|Trạng thái đang mở sẵn: 開いている;コップが床に落ちて（　）。|われた,わった,こわした,おった|0|Cốc tự vỡ (tự động từ): 割れた;急いでいたので、コーヒーを（　）しまった。|こぼして,こぼれて,おちて,ながれて|0|Tác động làm đổ (tha động từ): こぼす;約束を（　）はいけない。|やぶって,やぶれて,おって,われて|0|Phá vỡ lời hứa (tha động từ): 約束を破る;いい考えが（　）。|うかんだ,うかべた,ながれた,しずんだ|0|Ý tưởng tự nảy ra (tự động từ): 考えが浮かぶ");
+ADD_V(`
+361|Unit 05 Động từ B|捕まる|つかまる|Bị bắt giữ, bám vào (tự động từ)|Kẻ trộm bị bắt hoặc bám chặt tay vịn.|犯人が警察に捕まる。(Tên tội phạm bị cảnh sát bắt giữ.);
+362|Unit 05 Động từ B|捕まえる|つかまえる|Bắt giữ, chộp lấy (tha động từ)|Bắt côn trùng hoặc bắt trộm.|虫を捕まえる。(Bắt côn trùng.);
+363|Unit 05 Động từ B|乗る|のる|Lên xe, cưỡi, đăng tải (tự động từ)|Lên tàu điện hoặc tên được đăng lên báo.|電車に乗る。(Lên tàu điện.);
+364|Unit 05 Động từ B|乗せる|のせる|Cho lên xe, đặt lên, đăng bài (tha động từ)|Cho bạn đi nhờ xe hoặc đặt hành lý lên kệ.|友達を車に乗せる。(Cho bạn đi nhờ xe ô tô.);
+365|Unit 05 Động từ B|降りる|おりる|Xuống xe, bước xuống|Xuống tàu hoặc xuống cầu thang.|バスを降りる。(Xuống xe buýt.);
+366|Unit 05 Động từ B|降ろす|おろす|Cho xuống xe, hạ xuống, rút tiền|Cho khách xuống hoặc rút tiền ở ATM.|銀行でお金を降ろす。(Rút tiền ở ngân hàng.);
+367|Unit 05 Động từ B|並ぶ|ならぶ|Xếp hàng, nằm san sát (tự động từ)|Mọi người đứng xếp hàng trước quán.|レジの前に並ぶ。(Xếp hàng trước quầy thu ngân.);
+368|Unit 05 Động từ B|並べる|ならべる|Sắp xếp ngay ngắn (tha động từ)|Bày bát đũa lên bàn ăn.|テーブルに料理を並べる。(Bày món ăn lên bàn.);
+369|Unit 05 Động từ B|片づく|かたづく|Được dọn dẹp gọn gàng (tự động từ)|Phòng ốc ngăn nắp hoặc công việc xong xuôi.|部屋がきれいに片づく。(Căn phòng được dọn dẹp sạch sẽ.);
+370|Unit 05 Động từ B|片づける|かたづける|Dọn dẹp, thu dọn (tha động từ)|Dọn dẹp đồ chơi hoặc bàn học.|机の上を片づける。(Dọn dẹp mặt bàn.);
+371|Unit 05 Động từ B|決まる|きまる|Được quyết định (tự động từ)|Lịch trình/ngày thi tự được ấn định.|旅行の日程が決まる。(Lịch trình chuyến du lịch đã được quyết định.);
+372|Unit 05 Động từ B|決める|きめる|Quyết định (tha động từ)|Chủ động chọn lựa và quyết định.|進路を決める。(Quyết định hướng đi tương lai.);
+373|Unit 05 Động từ B|変わる|かわる|Thay đổi (tự động từ)|Thời tiết/mùa màng tự biến đổi.|季節が変わる。(Mùa thay đổi.);
+374|Unit 05 Động từ B|変える|かえる|Làm thay đổi (tha động từ)|Chủ động đổi kiểu tóc hoặc kế hoạch.|予定を変える。(Thay đổi dự định.);
+375|Unit 05 Động từ B|代わる|かわる|Thay thế, đại diện (tự động từ)|Người khác làm thay vị trí của mình.|部長に代わって出席する。(Tham dự thay cho trưởng phòng.);
+376|Unit 05 Động từ B|代える|かえる|Đổi cái khác thay thế (tha động từ)|Lấy cái mới thay thế cái cũ.|古い部品を新しいのに代える。(Thay linh kiện cũ bằng cái mới.);
+377|Unit 05 Động từ B|伝わる|つたわる|Được truyền đạt, lan truyền (tự động từ)|Tin tức/tình cảm truyền tới người nghe.|気持ちが相手に伝わる。(Tình cảm truyền đạt tới đối phương.);
+378|Unit 05 Động từ B|伝える|つたえる|Truyền đạt, nhắn lại (tha động từ)|Nhắn lời lại cho người khác.|田中さんに伝言を伝える。(Nhắn lại lời nhắn cho anh Tanaka.);
+379|Unit 05 Động từ B|続く|つづく|Tiếp tục, kéo dài (tự động từ)|Mưa kéo dài liên tục nhiều ngày.|雨の日が続く。(Những ngày mưa kéo dài liên tục.);
+380|Unit 05 Động từ B|続ける|つづける|Tiếp tục làm gì (tha động từ)|Kiên trì duy trì việc học tiếng Nhật.|毎日勉強を続ける。(Tiếp tục học bài mỗi ngày.);
+381|Unit 05 Động từ B|育つ|そだつ|Lớn lên, trưởng thành (tự động từ)|Cây cối hoặc trẻ em tự lớn khôn.|子どもが元気に育つ。(Đứa trẻ lớn lên khỏe mạnh.);
+382|Unit 05 Động từ B|育てる|そだてる|Nuôi dưỡng, trồng trọt (tha động từ)|Nuôi con hoặc chăm sóc hoa.|花を育てる。(Trồng và chăm sóc hoa.);
+383|Unit 05 Động từ B|通る|とおる|Đi qua, thông qua (tự động từ)|Xe cộ đi ngang qua trước nhà.|家の前をバスが通る。(Xe buýt chạy ngang qua trước nhà.);
+384|Unit 05 Động từ B|通す|とおす|Cho đi qua, xỏ qua (tha động từ)|Xỏ chỉ qua lỗ kim hoặc mời khách vào phòng.|針に糸を通す。(Xỏ chỉ qua kim.);
+385|Unit 05 Động từ B|過ぎる|すぎる|Trôi qua, quá mức (tự động từ)|Thời gian trôi nhanh hoặc ăn quá nhiều.|夏休みが過ぎる。(Kỳ nghỉ hè trôi qua.);
+386|Unit 05 Động từ B|過ごす|すごす|Trải qua (thời gian) (tha động từ)|Trải qua kỳ nghỉ cuối tuần vui vẻ.|休日を楽しく過ごす。(Trải qua ngày nghỉ vui vẻ.);
+387|Unit 05 Động từ B|移る|うつる|Chuyển sang, dời sang, lây bệnh (tự động từ)|Chuyển nhà hoặc bị lây cảm cúm.|かぜが移る。(Bị lây cảm cúm.);
+388|Unit 05 Động từ B|移す|うつす|Di chuyển, dời đi, lây sang (tha động từ)|Dời bàn sang phòng bên cạnh.|席を移す。(Chuyển chỗ ngồi.);
+389|Unit 05 Động từ B|建つ|たつ|Được xây dựng (tự động từ)|Tòa nhà mới mọc lên.|駅前に新しいビルが建つ。(Tòa nhà mới được xây trước ga.);
+390|Unit 05 Động từ B|建てる|たてる|Xây dựng (tha động từ)|Xây nhà mới.|自分の家を建てる。(Xây ngôi nhà của riêng mình.);
+391|Unit 05 Động từ B|立つ|たつ|Đứng lên, bốc lên, trôi qua|Đứng dậy hoặc khói bốc lên.|席を立つ。(Đứng dậy rời chỗ ngồi.);
+392|Unit 05 Động từ B|立てる|たてる|Dựng đứng lên, lập ra|Lập kế hoạch hoặc dựng chiếc ô lên.|計画を立てる。(Lập kế hoạch.);
+393|Unit 05 Động từ B|生える|はえる|Mọc lên (răng, tóc, cỏ, mốc)|Râu mọc hoặc nấm mốc mọc.|歯が生える。(Mọc răng.);
+394|Unit 05 Động từ B|生やす|はやす|Nuôi dài (râu, tóc)|Để râu quai nón.|ひげを生やす。(Nuôi râu.);
+395|Unit 05 Động từ B|鳴る|なる|Kêu, reo, vang lên (tự động từ)|Chuông điện thoại reo hoặc sấm rền.|電話が鳴る。(Điện thoại reo.);
+396|Unit 05 Động từ B|鳴らす|ならす|Làm kêu, bấm còi, rung chuông (tha động từ)|Bấm còi xe hoặc rung chuông cửa.|ベルを鳴らす。(Rung chuông.);
+397|Unit 05 Động từ B|見える|みえる|Nhìn thấy, trông có vẻ|Tự lọt vào tầm mắt.|窓から富士山が見える。(Từ cửa sổ nhìn thấy núi Phú Sĩ.);
+398|Unit 05 Động từ B|見せる|みせる|Cho xem, cho thấy|Chủ động đưa cho người khác xem.|パスポートを見せる。(Cho xem hộ chiếu.);
+399|Unit 05 Động từ B|聞こえる|きこえる|Nghe thấy|Âm thanh tự vọng vào tai.|隣の部屋から音楽が聞こえる。(Nghe thấy tiếng nhạc từ phòng bên cạnh.);
+400|Unit 05 Động từ B|聞かせる|きかせる|Cho nghe, kể cho nghe|Chủ động cho người khác nghe nhạc/chuyện.|いい話を聞かせる。(Kể cho nghe câu chuyện hay.);
+401|Unit 05 Động từ B|見つめる|みつめる|Nhìn chằm chằm|Nhìn chăm chú không rời mắt.|相手の目を見つめる。(Nhìn chằm chằm vào mắt đối phương.);
+402|Unit 05 Động từ B|見直す|みなおす|Xem lại, nhìn nhận lại (đánh giá tốt hơn)|Kiểm tra lại bài thi hoặc có cái nhìn tốt hơn về ai.|テストの答えを見直す。(Xem lại đáp án bài kiểm tra.);
+403|Unit 05 Động từ B|見慣れる|みなれる|Nhìn quen mắt|Nhìn nhiều lần thành quen thuộc.|見慣れた景色。(Khung cảnh đã nhìn quen mắt.);
+404|Unit 05 Động từ B|見送る|みおくる|Tiễn đưa|Ra tận sân bay/nhà ga tiễn bạn.|空港まで友達を見送る。(Tiễn bạn ra tận sân bay.);
+405|Unit 05 Động từ B|見舞う|みまう|Thăm hỏi người bệnh|Đến bệnh viện thăm người ốm.|入院中の先生を見舞う。(Thăm thầy giáo đang nằm viện.);
+406|Unit 05 Động từ B|眺める|ながめる|Ngắm nhìn (phong cảnh rộng)|Thư thái ngắm biển hoặc bầu trời.|海を眺める。(Ngắm nhìn biển cả.);
+407|Unit 05 Động từ B|振り返る|ふりかえる|Quay đầu nhìn lại, nhìn lại quá khứ|Ngoái lại đằng sau hoặc hồi tưởng.|後ろを振り返る。(Quay đầu nhìn lại phía sau.);
+408|Unit 05 Động từ B|向く|むく|Quay về hướng, phù hợp với|Hướng mặt về phía nào hoặc hợp nghề gì.|この仕事は私に向いている。(Công việc này hợp với tôi.);
+409|Unit 05 Động từ B|向ける|むける|Hướng về phía, chĩa về|Quay máy ảnh hướng về phía mọi người.|カメラを向ける。(Hướng máy ảnh về phía trước.);
+410|Unit 05 Động từ B|目指す|めざす|Nhắm tới, hướng tới mục tiêu|Đặt mục tiêu phấn đấu đạt được.|優勝を目指す。(Nhắm tới chức vô địch.);
+411|Unit 05 Động từ B|指す|さす|Chỉ trỏ, chỉ hướng|Dùng ngón tay chỉ trên bản đồ.|地図を指す。(Chỉ vào bản đồ.);
+412|Unit 05 Động từ B|差す|さす|Che (ô), chiếu (nắng), nhỏ (thuốc mắt)|Che ô khi trời mưa hoặc nắng chiếu vào phòng.|傘を差す。(Che ô/dù.);
+413|Unit 05 Động từ B|注ぐ|そそぐ|Rót, đổ (nước), dồn (tình cảm)|Rót trà vào tách.|コップに水を注ぐ。(Rót nước vào cốc.);
+414|Unit 05 Động từ B|汲む|くむ|Múc (nước), thấu hiểu|Múc nước từ giếng hoặc xô.|バケツに水を汲む。(Múc nước vào xô.);
+415|Unit 05 Động từ B|沸く|わく|Sôi (nước), sục sôi (tự động từ)|Nước trong ấm đã sôi.|お湯が沸く。(Nước nóng đã sôi.);
+416|Unit 05 Động từ B|沸かす|わかす|Đun sôi (tha động từ)|Bật bếp đun sôi nước pha trà.|お湯を沸かす。(Đun sôi nước.);
+417|Unit 05 Động từ B|焼ける|やける|Cháy, nướng chín, rám nắng (tự động từ)|Bánh mì nướng chín hoặc da cháy nắng.|パンが焼ける。(Bánh mì đã nướng chín.);
+418|Unit 05 Động từ B|焼く|やく|Nướng, đốt, rán (tha động từ)|Nướng thịt BBQ hoặc nướng cá.|魚を焼く。(Nướng cá.);
+419|Unit 05 Động từ B|煮える|にえる|Chín nhừ, được nấu chín (tự động từ)|Khoai tây trong nồi đã chín mềm.|野菜が煮える。(Rau củ đã nấu chín.);
+420|Unit 05 Động từ B|煮る|にる|Nấu, kho, ninh, luộc (tha động từ)|Kho thịt cá với nước tương.|魚を煮る。(Kho cá.);
+421|Unit 05 Động từ B|炒める|いためる|Xào|Xào rau trên chảo nóng.|野菜を炒める。(Xào rau.);
+422|Unit 05 Động từ B|揚げる|あげる|Chiên ngập dầu, rán|Chiên gà rán Karaage hoặc Tempura.|天ぷらを揚げる。(Chiên Tempura.);
+423|Unit 05 Động từ B|蒸す|むす|Hấp, chưng, oi bức|Hấp bánh bao hoặc trời nóng hầm hập.|いもを蒸す。(Hấp khoai.);
+424|Unit 05 Động từ B|炊く|たく|Nấu cơm|Nấu cơm bằng nồi cơm điện.|ご飯を炊く。(Nấu cơm.);
+425|Unit 05 Động từ B|むく|むく|Gọt vỏ, bóc vỏ|Gọt vỏ táo hoặc bóc vỏ cam.|りんごの皮をむく。(Gọt vỏ táo.);
+426|Unit 05 Động từ B|刻む|きざむ|Thái nhỏ, băm nhỏ, khắc|Băm nhỏ hành tây.|ねぎを細かく刻む。(Thái nhỏ hành lá.);
+427|Unit 05 Động từ B|かむ|かむ|Nhai, cắn|Nhai kỹ thức ăn trước khi nuốt.|よくかんで食べる。(Nhai kỹ rồi mới ăn.);
+428|Unit 05 Động từ B|味わう|あじわう|Nếm trải, thưởng thức|Thưởng thức hương vị món ăn hoặc cuộc sống.|料理の味を味わう。(Thưởng thức hương vị món ăn.);
+429|Unit 05 Động từ B|酔う|よう|Say (rượu, xe, sóng)|Say tàu xe hoặc say rượu.|車に酔う。(Say xe ô tô.);
+430|Unit 05 Động từ B|吐く|はく|Nôn mửa, thở ra, nói ra|Nôn ói khi say xe hoặc thở dài.|ため息を吐く。(Thở dài.);
+431|Unit 05 Động từ B|吸う|すう|Hít vào, hút (thuốc, bụi)|Hít thở không khí trong lành.|空気を吸う。(Hít thở không khí.);
+432|Unit 05 Động từ B|吹く|ふく|Thổi (gió, sáo)|Gió thổi mạnh.|風が吹く。(Gió thổi.);
+433|Unit 05 Động từ B|拭く|ふく|Lau chùi|Lau bàn bằng khăn sạch.|テーブルを拭く。(Lau bàn.);
+434|Unit 05 Động từ B|磨く|みがく|Đánh bóng, đánh răng, mài giũa|Đánh răng sau khi ăn hoặc trau dồi kỹ năng.|歯を磨く。(Đánh răng.);
+435|Unit 05 Động từ B|掃く|はく|Quét (nhà, sân)|Quét rác bằng chổi.|部屋を掃く。(Quét phòng.);
+436|Unit 05 Động từ B|片づける|かたづける|Thu dọn gọn gàng|Dọn dẹp sách vở ngăn nắp.|本を片づける。(Thu dọn sách vở.);
+437|Unit 05 Động từ B|散らかる|ちらかる|Bừa bộn, vương vãi (tự động từ)|Đồ đạc bày bừa khắp phòng.|部屋が散らかる。(Căn phòng bừa bộn.);
+438|Unit 05 Động từ B|散らかす|ちらかす|Làm bừa bộn, bày bừa (tha động từ)|Trẻ con bày đồ chơi bừa bãi.|おもちゃを散らかす。(Bày bừa đồ chơi.);
+439|Unit 05 Động từ B|積もる|つもる|Chất đống, phủ dày (tuyết, bụi)|Tuyết rơi phủ dày trên đường.|雪が積もる。(Tuyết phủ dày.);
+440|Unit 05 Động từ B|積む|つむ|Chất lên, xếp chồng, tích lũy|Chất hành lý lên xe hoặc tích lũy kinh nghiệm.|経験を積む。(Tích lũy kinh nghiệm.)
+`);
+ADD_Q("u5_1","Unit 05: Luyện tập Động từ B (361–440)","Động từ nấu nướng, sinh hoạt & trạng thái","お湯が（　）ので、お茶を入れましょう。|わいた,わかした,にえた,たいた|0|Nước tự sôi (tự động từ): お湯が沸く;この仕事は私に（　）いる。|むいて,むけて,さして,そそいで|0|Phù hợp với ai: ～に向いている;車に（　）気持ちが悪くなった。|よって,はいて,すって,かんで|0|Say xe: 車に酔う;部屋が（　）いるので、掃除しよう。|ちらかって,ちらかして,かたづいて,つもって|0|Phòng đang bừa bộn: 部屋が散らかっている;いろいろな経験を（　）。|つむ,つもる,はく,みがく|0|Tích lũy kinh nghiệm: 経験を積む");
+ADD_V(`
+441|Unit 06 Động từ C|抱く|いだく・だく|Ôm ấp, ấp ủ (ước mơ, nghi ngờ)|Ôm em bé hoặc ấp ủ hoài bão trong lòng.|希望を抱く。(Ấp ủ niềm hy vọng.);
+442|Unit 06 Động từ C|抱える|かかえる|Ôm (bằng hai tay), gánh vác|Ôm thùng giấy hoặc gánh vác vấn đề lớn.|大きな問題を抱える。(Gánh vác vấn đề lớn.);
+443|Unit 06 Động từ C|背負う|せおう|Cõng, đeo trên lưng, gánh vác|Đeo ba lô trên lưng hoặc gánh vác trách nhiệm.|リュックを背負う。(Đeo ba lô trên lưng.);
+444|Unit 06 Động từ C|担ぐ|かつぐ|Vác lên vai|Vác đồ nặng lên vai.|荷物を肩に担ぐ。(Vác hành lý lên vai.);
+445|Unit 06 Động từ C|拾う|ひろう|Nhặt lên|Nhặt ví tiền rơi trên đường.|財布を拾う。(Nhặt được ví tiền.);
+446|Unit 06 Động từ C|捨てる|すてる|Vứt bỏ|Vứt rác vào thùng.|ゴミを捨てる。(Vứt rác.);
+447|Unit 06 Động từ C|奪う|うばう|Cướp đoạt, tước đoạt|Kẻ xấu cướp túi xách.|バッグを奪う。(Cướp túi xách.);
+448|Unit 06 Động từ C|盗む|ぬすむ|Ăn trộm, lấy cắp|Kẻ trộm lấy cắp tiền.|お金を盗む。(Ăn trộm tiền.);
+449|Unit 06 Động từ C|隠れる|かくれる|Trốn, ẩn nấp (tự động từ)|Trẻ con chơi trốn tìm nấp sau cây.|木の後ろに隠れる。(Trốn sau cái cây.);
+450|Unit 06 Động từ C|隠す|かくす|Che giấu, giấu giếm (tha động từ)|Giấu bí mật hoặc giấu đồ vào ngăn kéo.|秘密を隠す。(Che giấu bí mật.);
+451|Unit 06 Động từ C|包む|つつむ|Bọc lại, gói lại|Gói quà sinh nhật thật đẹp.|プレゼントを包む。(Gói quà.);
+452|Unit 06 Động từ C|貼る|はる|Dán lên|Dán tem lên phong bì hoặc dán áp phích.|切手を貼る。(Dán tem.);
+453|Unit 06 Động từ C|結ぶ|むすぶ|Buộc, thắt, ký kết (hợp đồng)|Thắt dây giày hoặc ký kết hợp đồng.|靴ひもを結ぶ。(Thắt dây giày.);
+454|Unit 06 Động từ C|ほどける|ほどける|Bị tuột ra, bung ra (tự động từ)|Dây giày tự tuột ra khi đang đi.|靴ひもがほどける。(Dây giày bị tuột ra.);
+455|Unit 06 Động từ C|ほどく|ほどく|Cởi ra, tháo nút thắt (tha động từ)|Tháo nút thắt dây ruy băng.|ひもをほどく。(Tháo dây buộc ra.);
+456|Unit 06 Động từ C|刺さる|ささる|Bị đâm vào, cắm vào (tự động từ)|Xương cá mắc vào cổ họng.|のどに骨が刺さる。(Xương cá đâm/mắc vào cổ họng.);
+457|Unit 06 Động từ C|刺す|さす|Đâm, chích, đốt (muỗi, ong)|Bị muỗi đốt hoặc dùng dao đâm.|蚊に刺される。(Bị muỗi đốt.);
+458|Unit 06 Động từ C|抜ける|ぬける|Bị rụng, tuột ra, thiếu sót (tự động từ)|Rụng tóc hoặc quên mất một chữ.|髪が抜ける。(Tóc bị rụng.);
+459|Unit 06 Động từ C|抜く|ぬく|Nhổ ra, rút ra, vượt qua|Nhổ răng sâu hoặc vượt qua đối thủ.|歯を抜く。(Nhổ răng.);
+460|Unit 06 Động từ C|削る|けずる|Gọt, bào, cắt giảm|Gọt bút chì hoặc cắt giảm chi phí.|鉛筆を削る。(Gọt bút chì.);
+461|Unit 06 Động từ C|掘る|ほる|Đào, xới|Đào hố trồng cây dưới đất.|穴を掘る。(Đào hố.);
+462|Unit 06 Động từ C|埋まる|うまる|Bị chôn vùi, lấp đầy (tự động từ)|Lịch trình kín mít hoặc bị vùi dưới tuyết.|予定が埋まる。(Lịch trình kín mít.);
+463|Unit 06 Động từ C|埋める|うめる|Chôn lấp, lấp đầy (tha động từ)|Lấp đầy chỗ trống trong bài tập.|穴を埋める。(Lấp đầy chỗ trống.);
+464|Unit 06 Động từ C|沈める|しずめる|Nhấn chìm|Đánh chìm xuống đáy nước.|船を沈める。(Đánh chìm tàu.);
+465|Unit 06 Động từ C|濡れる|ぬれる|Bị ướt|Ướt đẫm vì mưa.|雨に濡れる。(Bị ướt mưa.);
+466|Unit 06 Động từ C|乾く|かわく|Khô ráo|Cổ họng khô khốc khát nước.|のどが乾く。(Khát nước / khô cổ họng.);
+467|Unit 06 Động từ C|滑る|すべる|Trượt, trơn trượt, trượt thi|Trượt chân trên băng hoặc trượt tuyết.|氷の上で滑る。(Trượt trên băng.);
+468|Unit 06 Động từ C|転ぶ|ころぶ|Ngã, té nhào|Vấp cục đá ngã lăn ra đường.|石につまずいて転ぶ。(Vấp đá ngã.);
+469|Unit 06 Động từ C|跳ねる|はねる|Nhảy lên, bắn tung tóe|Con thỏ nhảy lên hoặc nước bùn bắn lên.|うさぎが跳ねる。(Con thỏ nhảy lên.);
+470|Unit 06 Động từ C|飛び出す|とびだす|Lao ra, chạy vọt ra ngoài|Trẻ con bất ngờ lao ra đường.|子どもが道路に飛び出す。(Đứa trẻ lao vọt ra đường.);
+471|Unit 06 Động từ C|飛び込む|とびこむ|Nhảy ùm vào, lao vào|Nhảy xuống bể bơi.|プールに飛び込む。(Nhảy ùm xuống bể bơi.);
+472|Unit 06 Động từ C|追いかける|おいかける|Đuổi theo|Chạy đuổi theo tên trộm hoặc ước mơ.|夢を追いかける。(Theo đuổi ước mơ.);
+473|Unit 06 Động từ C|追いつく|おいつく|Đuổi kịp, bắt kịp|Chạy nhanh đuổi kịp bạn đi trước.|前の人に追いつく。(Đuổi kịp người phía trước.);
+474|Unit 06 Động từ C|追い越す|おいこす|Vượt qua, qua mặt|Xe ô tô vượt qua xe phía trước.|前の車を追い越す。(Vượt qua xe phía trước.);
+475|Unit 06 Động từ C|迷う|まよう|Lạc đường, phân vân lưỡng lự|Lạc đường ở ga lớn hoặc phân vân chưa biết chọn gì.|道に迷う。(Bị lạc đường.);
+476|Unit 06 Động từ C|悩む|なやむ|Phiền muộn, trăn trở suy nghĩ|Trăn trở về tương lai hoặc chuyện tình cảm.|進路について悩む。(Trăn trở về hướng đi tương lai.);
+477|Unit 06 Động từ C|苦しむ|くるしむ|Đau khổ, khốn khổ|Đau đớn vì bệnh tật hoặc thiếu thốn.|病気で苦しむ。(Đau khổ vì bệnh tật.);
+478|Unit 06 Động từ C|悲しむ|かなしむ|Đau buồn, thương tiếc|Buồn bã trước tin dữ.|別れを悲しむ。(Đau buồn vì chia ly.);
+479|Unit 06 Động từ C|喜ぶ|よろこぶ|Vui mừng, hân hoan|Vui sướng khi nhận quà hoặc thi đỗ.|合格を喜ぶ。(Vui mừng vì thi đỗ.);
+480|Unit 06 Động từ C|驚く|おどろく|Ngạc nhiên, giật mình|Ngạc nhiên trước tin tức bất ngờ.|ニュースを聞いて驚く。(Ngạc nhiên khi nghe tin tức.);
+481|Unit 06 Động từ C|慌てる|あわてる|Vội vàng, luống cuống, hốt hoảng|Dậy muộn nên vội vàng chạy đi học.|寝坊して慌てる。(Ngủ quên nên luống cuống.);
+482|Unit 06 Động từ C|焦る|あせる|Sốt ruột, nóng vội, nôn nóng|Sắp hết giờ làm bài nên sốt ruột.|時間がなくて焦る。(Không còn thời gian nên sốt ruột.);
+483|Unit 06 Động từ C|落ち着く|おちつく|Bình tĩnh lại, ổn định|Hít thở sâu lấy lại bình tĩnh.|落ち着いて話す。(Bình tĩnh nói chuyện.);
+484|Unit 06 Động từ C|飽きる|あきる|Chán ngán, ngán|Ăn mãi một món nên phát ngán.|同じ料理ばかりで飽きる。(Ăn mãi một món nên ngán.);
+485|Unit 06 Động từ C|嫌う|きらう|Ghét, kỳ thị|Ghét sự giả dối.|うそをつく人を嫌う。(Ghét người nói dối.);
+486|Unit 06 Động từ C|好む|このむ|Ưa thích, chuộng|Người lớn tuổi ưa thích sự yên tĩnh.|静かな場所を好む。(Ưa thích nơi yên tĩnh.);
+487|Unit 06 Động từ C|願う|ねがう|Cầu mong, mong ước|Cầu chúc mọi người mạnh khỏe.|家族の健康を願う。(Cầu mong sức khỏe cho gia đình.);
+488|Unit 06 Động từ C|祈る|いのる|Cầu nguyện|Chắp tay cầu nguyện ở đền chùa.|合格を祈る。(Cầu nguyện thi đỗ.);
+489|Unit 06 Động từ C|祝う|いわう|Chúc mừng, ăn mừng|Tổ chức tiệc chúc mừng sinh nhật.|誕生日を祝う。(Chúc mừng sinh nhật.);
+490|Unit 06 Động từ C|褒める|ほめる|Khen ngợi|Thầy giáo khen học sinh làm bài tốt.|先生に褒められる。(Được thầy giáo khen ngợi.);
+491|Unit 06 Động từ C|叱る|しかる|Mắng, quở trách|Mẹ mắng con vì không làm bài tập.|母に叱られる。(Bị mẹ mắng.);
+492|Unit 06 Động từ C|怒る|おこる|Tức giận, nổi giận|Nổi giận vì bạn đến muộn.|遅刻して怒られる。(Bị mắng/giận vì đi muộn.);
+493|Unit 06 Động từ C|謝る|あやまる|Xin lỗi|Cúi đầu xin lỗi khi mắc lỗi.|ミスを謝る。(Xin lỗi vì sai sót.);
+494|Unit 06 Động từ C|許す|ゆるす|Tha thứ, cho phép|Tha thứ cho lỗi lầm của bạn.|失敗を許す。(Tha thứ cho thất bại.);
+495|Unit 06 Động từ C|認める|みとめる|Công nhận, thừa nhận|Thừa nhận lỗi sai hoặc công nhận tài năng.|自分のミスを認める。(Thừa nhận lỗi sai của bản thân.);
+496|Unit 06 Động từ C|信じる|しんじる|Tin tưởng|Tin vào bản thân và bạn bè.|自分を信じる。(Tin tưởng vào chính mình.);
+497|Unit 06 Động từ C|疑う|うたがう|Nghi ngờ|Nghi ngờ lời nói dối.|相手の言葉を疑う。(Nghi ngờ lời nói của đối phương.);
+498|Unit 06 Động từ C|頼る|たよる|Dựa dẫm, nhờ cậy|Tự lập không dựa dẫm vào bố mẹ.|親に頼らずに生きる。(Sống không dựa dẫm vào bố mẹ.);
+499|Unit 06 Động từ C|甘える|あまえる|Làm nũng, ỷ lại|Trẻ con làm nũng mẹ hoặc ỷ lại lòng tốt.|優しさに甘える。(Ỷ lại vào sự tốt bụng của người khác.);
+500|Unit 06 Động từ C|いじめる|いじめる|Bắt nạt|Bắt nạt bạn yếu hơn.|弱い者をいじめる。(Bắt nạt kẻ yếu.);
+501|Unit 06 Động từ C|だます|だます|Lừa gạt, lừa đảo|Lừa lấy tiền của người khác.|人をだます。(Lừa gạt người khác.);
+502|Unit 06 Động từ C|裏切る|うらぎる|Phản bội|Phản bội lòng tin của bạn bè.|信頼を裏切る。(Phản bội sự tin tưởng.);
+503|Unit 06 Động từ C|守る|まもる|Bảo vệ, tuân thủ|Giữ lời hứa hoặc bảo vệ gia đình.|約束を守る。(Giữ lời hứa.);
+504|Unit 06 Động từ C|防ぐ|ふせぐ|Phòng ngừa, ngăn chặn|Rửa tay để phòng ngừa cảm cúm.|病気を防ぐ。(Phòng ngừa bệnh tật.);
+505|Unit 06 Động từ C|救う|すくう|Cứu vớt, cứu rỗi|Bác sĩ cứu sống mạng người.|命を救う。(Cứu mạng sống.);
+506|Unit 06 Động từ C|避ける|さける|Tránh né|Tránh giờ cao điểm hoặc tránh đường tắc.|混雑を避ける。(Tránh chỗ đông đúc.);
+507|Unit 06 Động từ C|断る|ことわる|Từ chối, xin phép trước|Từ chối lời mời lịch sự.|誘いを断る。(Từ chối lời mời.);
+508|Unit 06 Động từ C|招く|まねく|Mời, dẫn đến (hậu quả)|Mời bạn đến nhà chơi.|家に友達を招く。(Mời bạn đến nhà.);
+509|Unit 06 Động từ C|迎える|むかえる|Đón tiếp, chào đón|Ra sân bay đón khách hoặc đón năm mới.|新年を迎える。(Đón năm mới.);
+510|Unit 06 Động từ C|見送る|みおくる|Tiễn đưa|Tiễn bạn lên tàu.|駅まで見送る。(Tiễn ra tận nhà ga.);
+511|Unit 06 Động từ C|付き合う|つきあう|Kết giao, hẹn hò, đi cùng|Đi mua sắm cùng bạn hoặc hẹn hò yêu đương.|買い物に付き合う。(Đi mua sắm cùng.);
+512|Unit 06 Động từ C|別れる|わかれる|Chia tay, từ biệt|Chia tay người yêu hoặc chia tay ở ngã tư.|恋人と別れる。(Chia tay người yêu.);
+513|Unit 06 Động từ C|出会う|であう|Tình cờ gặp gỡ|Gặp được người thầy tốt hoặc cuốn sách hay.|いい本に出会う。(Gặp được cuốn sách hay.);
+514|Unit 06 Động từ C|似合う|にあう|Hợp (trang phục, kiểu tóc)|Chiếc váy này rất hợp với bạn.|その服はとても似合っている。(Bộ đồ đó rất hợp với bạn.);
+515|Unit 06 Động từ C|着替える|きがえる|Thay quần áo|Đi làm về thay đồ ở nhà.|部屋着に着替える。(Thay sang quần áo mặc ở nhà.);
+516|Unit 06 Động từ C|脱ぐ|ぬぐ|Cởi (quần áo, giày dép)|Vào nhà Nhật phải cởi giày.|靴を脱ぐ。(Cởi giày.);
+517|Unit 06 Động từ C|履く|はく|Đi, mặc (quần, váy, giày, tất)|Mặc quần jean hoặc đi giày thể thao.|ズボンを履く。(Mặc quần dài.);
+518|Unit 06 Động từ C|被る|かぶる|Đội (mũ), trùm lên|Đội mũ lưỡi trai khi ra nắng.|帽子を被る。(Đội mũ.);
+519|Unit 06 Động từ C|掛ける|かける|Đeo (kính), treo, gọi (điện), tốn|Đeo kính cận hoặc treo tranh lên tường.|眼鏡を掛ける。(Đeo kính.);
+520|Unit 06 Động từ C|締める|しめる|Thắt (cà vạt, dây an toàn), đóng|Thắt dây an toàn trên ô tô.|シートベルトを締める。(Thắt dây an toàn.);
+521|Unit 06 Động từ C|緩める|ゆるめる|Nới lỏng|Ăn no quá nên nới lỏng thắt lưng.|ベルトを緩める。(Nới lỏng thắt lưng.);
+522|Unit 06 Động từ C|測る・量る|はかる|Đo (chiều cao, nhiệt độ), cân (trọng lượng)|Đo nhiệt độ cơ thể khi sốt.|熱を測る。(Đo nhiệt độ/cặp nhiệt độ.);
+523|Unit 06 Động từ C|数える|かぞえる|Đếm|Đếm số lượng từ 1 đến 10.|数を数える。(Đếm số.);
+524|Unit 06 Động từ C|比べる|くらべる|So sánh|So sánh giá cả hai cửa hàng.|二つを比べる。(So sánh hai cái.);
+525|Unit 06 Động từ C|試す|ためす|Thử, thử nghiệm|Mặc thử quần áo hoặc thử sức.|新しい方法を試す。(Thử phương pháp mới.);
+526|Unit 06 Động từ C|挑戦する|ちょうせんする|Thử thách, chinh phục|Thử sức với kỳ thi JLPT N3.|N3に挑戦する。(Thử thách kỳ thi N3.);
+527|Unit 06 Động từ C|経験する|けいけんする|Trải nghiệm|Trải nghiệm cuộc sống ở Nhật.|日本での生活を経験する。(Trải nghiệm cuộc sống ở Nhật.);
+528|Unit 06 Động từ C|実現する|じつげんする|Thực hiện hóa, trở thành hiện thực|Ước mơ trở thành sự thật.|夢が実現する。(Ước mơ trở thành hiện thực.);
+529|Unit 06 Động từ C|達成する|たっせいする|Đạt được (mục tiêu)|Hoàn thành mục tiêu đề ra.|目標を達成する。(Đạt được mục tiêu.);
+530|Unit 06 Động từ C|成功する|せいこうする|Thành công|Dự án thành công tốt đẹp.|ビジネスに成功する。(Thành công trong kinh doanh.);
+531|Unit 06 Động từ C|失敗する|しっぱいする|Thất bại|Nấu ăn thất bại hoặc thi trượt.|料理に失敗する。(Nấu ăn thất bại.);
+532|Unit 06 Động từ C|間違える|まちがえる|Nhầm lẫn, làm sai|Viết nhầm chữ Kanji hoặc nhầm đường.|道を間違える。(Đi nhầm đường.);
+533|Unit 06 Động từ C|勘違いする|かんちがいする|Hiểu lầm, tưởng nhầm|Nhìn nhầm giờ hẹn.|時間を勘違いする。(Nhầm lẫn thời gian.);
+534|Unit 06 Động từ C|思い出す|おもいだす|Nhớ ra, hồi tưởng lại|Chợt nhớ ra tên người bạn cũ.|名前を思い出す。(Nhớ ra tên rồi.);
+535|Unit 06 Động từ C|思い込む|おもいこむ|Đinh ninh, tin chắc (thường là sai)|Cứ đinh ninh hôm nay là chủ nhật.|きょうは休みだと思い込む。(Đinh ninh hôm nay được nghỉ.);
+536|Unit 06 Động từ C|思いつく|おもいつく|Nghĩ ra, nảy ra ý tưởng|Bất chợt nghĩ ra sáng kiến hay.|いいアイデアを思いつく。(Nghĩ ra ý tưởng hay.);
+537|Unit 06 Động từ C|感じる|かんじる|Cảm thấy, cảm nhận|Cảm nhận được sự ấm áp.|寒さを感じる。(Cảm thấy cái lạnh.);
+538|Unit 06 Động từ C|信じる|しんじる|Tin tưởng|Tin tưởng đồng đội.|仲間を信じる。(Tin tưởng đồng đội.);
+539|Unit 06 Động từ C|期待する|きたいする|Kỳ vọng, mong đợi|Kỳ vọng vào kết quả tốt.|活躍を期待する。(Kỳ vọng vào sự tỏa sáng.);
+540|Unit 06 Động từ C|安心する|あんしんする|Yên tâm|Thở phào yên tâm khi thấy con về nhà.|無事に着いて安心する。(Tới nơi an toàn nên yên tâm.)
+`);
+ADD_Q("u6_1","Unit 06: Luyện tập Động từ C (441–540)","Động từ hành động, cảm xúc & trang phục","靴ひもが（　）いるので、結び直そう。|ほどけて,ほどいて,むすんで,とれて|0|Dây giày tự tuột (tự động từ): 靴ひもがほどけている;のどに魚の骨が（　）。|ささった,さした,ぬけた,おれた|0|Xương cá mắc vào cổ: 骨が刺さる;誘いを丁寧に（　）。|ことわった,あやまった,ゆるした,うたがった|0|Từ chối lời mời: 誘いを断る;シートベルトを（　）ください。|しめて,ゆるめて,ぬいで,かぶって|0|Thắt dây an toàn: シートベルトを締める;いいアイデアを（　）。|おもいついた,おもいだした,おもいこんだ,かんちがいした|0|Nảy ra ý tưởng hay: アイデアを思いつく");
+ADD_V(`
+541|Unit 07 Tính từ|明るい|あかるい|Sáng sủa, vui vẻ hoạt bát|Căn phòng tràn ngập ánh sáng hoặc tính cách vui vẻ.|彼は性格が明るい。(Anh ấy có tính cách vui vẻ.);
+542|Unit 07 Tính từ|暗い|くらい|Tối tăm, u ám, trầm tính|Trời tối hoặc tính tình khép kín.|外が暗くなってきた。(Bên ngoài trời đã tối dần rồi.);
+543|Unit 07 Tính từ|眩しい|まぶしい|Chói lóa, chói mắt|Ánh nắng mặt trời chiếu thẳng vào mắt.|太陽が眩しい。(Mặt trời chói chang.);
+544|Unit 07 Tính từ|薄い|うすい|Mỏng, nhạt (màu, vị)|Tờ giấy mỏng hoặc cà phê pha loãng/nhạt.|この本は薄い。(Cuốn sách này mỏng.);
+545|Unit 07 Tính từ|厚い|あつい|Dày (sách, tường, tình cảm)|Cuốn từ điển dày cộp.|この辞書はとても厚い。(Cuốn từ điển này rất dày.);
+546|Unit 07 Tính từ|濃い|こい|Đậm (màu, vị), rậm (lông mày)|Trà pha đặc đậm vị hoặc màu xanh đậm.|濃いコーヒーが好きだ。(Tôi thích cà phê đậm đặc.);
+547|Unit 07 Tính từ|淡い|あわい|Nhạt nhòa, thoang thoảng|Màu hồng nhạt hoặc ký ức mờ nhạt.|淡いピンク色の服。(Bộ quần áo màu hồng nhạt.);
+548|Unit 07 Tính từ|太い|ふとい|To, béo, mập (người, nét chữ, chân)|Cây cột to hoặc nét bút đậm to.|太いペンで書く。(Viết bằng bút nét to.);
+549|Unit 07 Tính từ|細い|ほそい|Mảnh, nhỏ, thon gầy|Con đường hẹp nhỏ hoặc vòng eo thon.|細い道を歩く。(Đi trên con đường nhỏ hẹp.);
+550|Unit 07 Tính từ|硬い・固い|かたい|Cứng, rắn chắc, cứng nhắc|Đá cứng hoặc suy nghĩ bảo thủ.|このパンは硬い。(Cái bánh mì này cứng.);
+551|Unit 07 Tính từ|柔らかい|やわらかい|Mềm mại, dẻo dai, linh hoạt|Gối mềm hoặc thịt hầm mềm nhừ.|柔らかい肉。(Thịt mềm.);
+552|Unit 07 Tính từ|鋭い|するどい|Sắc bén, nhạy bén|Con dao sắc hoặc ánh mắt tinh anh.|鋭いナイフ。(Con dao sắc bén.);
+553|Unit 07 Tính từ|鈍い|にぶい|Cùn, chậm chạp, đần độn|Dao cùn hoặc phản xạ chậm chạp.|動きが鈍い。(Cử động chậm chạp.);
+554|Unit 07 Tính từ|深い|ふかい|Sâu, sâu sắc|Biển sâu hoặc tình bạn sâu đậm.|深い海。(Biển sâu.);
+555|Unit 07 Tính từ|浅い|あさい|Nông, cạn|Sông cạn hoặc kinh nghiệm còn non.|浅い川。(Con sông cạn.);
+556|Unit 07 Tính từ|厳しい|きびしい|Nghiêm khắc, khắc nghiệt|Thầy giáo nghiêm khắc hoặc thời tiết khắc nghiệt.|厳しい先生。(Thầy giáo nghiêm khắc.);
+557|Unit 07 Tính từ|優しい|やさしい|Dịu dàng, hiền lành, tốt bụng|Người mẹ dịu dàng ân cần.|優しい母。(Người mẹ dịu dàng.);
+558|Unit 07 Tính từ|激しい|はげしい|Dữ dội, mãnh liệt, gay gắt|Mưa gió bão bùng hoặc cạnh tranh khốc liệt.|激しい雨が降る。(Mưa rơi dữ dội.);
+559|Unit 07 Tính từ|大人しい|おとなしい|Hiền lành, ít nói, ngoan ngoãn|Đứa trẻ ngoan ngoãn không nghịch ngợm.|大人しい犬。(Chú chó hiền lành.);
+560|Unit 07 Tính từ|騒がしい|さわがしい|Ồn ào, náo nhiệt|Quán xá ồn ào náo nhiệt.|外が騒がしい。(Bên ngoài ồn ào quá.);
+561|Unit 07 Tính từ|賑やか|にぎやか|Nhộn nhịp, sầm uất|Khu phố mua sắm đông vui.|賑やかな町。(Thành phố nhộn nhịp.);
+562|Unit 07 Tính từ|穏やか|おだやか|Ôn hòa, điềm đạm, êm ả|Biển lặng sóng hoặc tính tình điềm đạm.|穏やかな天気。(Thời tiết êm ả dễ chịu.);
+563|Unit 07 Tính từ|細かい|こまかい|Nhỏ nhặt, chi tiết, tiền lẻ|Tiền lẻ hoặc người hay để ý chi tiết nhỏ.|細かいお金がない。(Không có tiền lẻ.);
+564|Unit 07 Tính từ|粗い|あらい|Thô ráp, cẩu thả, dữ dội|Bề mặt sần sùi hoặc tính tình thô lỗ.|金遣いが粗い。(Tiêu tiền hoang phí/bạo tay.);
+565|Unit 07 Tính từ|幼い|おさない|Còn nhỏ dại, ngây thơ|Khuôn mặt trẻ thơ non nớt.|幼いころの記憶。(Ký ức thuở nhỏ dại.);
+566|Unit 07 Tính từ|賢い|かしこい|Thông minh, khôn ngoan|Đứa trẻ lanh lợi thông minh.|賢い子ども。(Đứa trẻ thông minh.);
+567|Unit 07 Tính từ|偉い|えらい|Vĩ đại, giỏi giang, có địa vị cao|Người có chức vụ cao hoặc khen trẻ ngoan.|偉い人になる。(Trở thành người vĩ đại/thành đạt.);
+568|Unit 07 Tính từ|貧しい|まずしい|Nghèo khổ, thiếu thốn|Cuộc sống thiếu thốn vật chất.|貧しい生活。(Cuộc sống nghèo khó.);
+569|Unit 07 Tính từ|豊か|ゆたか|Phong phú, giàu có, trù phú|Thiên nhiên trù phú hoặc tâm hồn giàu cảm xúc.|自然が豊かな町。(Thị trấn trù phú thiên nhiên.);
+570|Unit 07 Tính từ|羨ましい|うらやましい|Ghen tị, ngưỡng mộ|Thấy bạn giỏi giang nên thầm ngưỡng mộ.|彼が羨ましい。(Tôi ghen tị với anh ấy quá.);
+571|Unit 07 Tính từ|憎らしい|にくらしい|Đáng ghét, bực mình|Thái độ trêu tức đáng ghét.|憎らしい態度。(Thái độ đáng ghét.);
+572|Unit 07 Tính từ|懐かしい|なつかしい|Hoài niệm, nhớ nhung (kỷ niệm xưa)|Nghe bài hát cũ thấy nhớ quê hương.|懐かしい写真。(Bức ảnh gợi nhớ kỷ niệm xưa.);
+573|Unit 07 Tính từ|恋しい|こいしい|Nhớ nhung, thương nhớ|Xa nhà lâu ngày nhớ mẹ và món ăn quê.|故郷が恋しい。(Nhớ quê hương da diết.);
+574|Unit 07 Tính từ|寂しい|さびしい|Buồn bã, cô đơn, vắng vẻ|Sống một mình thấy cô đơn.|一人で寂しい。(Ở một mình thấy cô đơn.);
+575|Unit 07 Tính từ|悲しい|かなしい|Buồn thương, đau lòng|Xem phim buồn rơi nước mắt.|悲しいニュース。(Tin buồn.);
+576|Unit 07 Tính từ|悔しい|くやしい|Cay cú, ấm ức, tiếc nuối|Thi thiếu 1 điểm nên tiếc hùi hụi.|試合に負けて悔しい。(Thua trận đấu nên tiếc nuối ấm ức.);
+577|Unit 07 Tính từ|恥ずかしい|はずかしい|Xấu hổ, ngượng ngùng|Nói nhầm trước đám đông nên đỏ mặt.|人前で話すのは恥ずかしい。(Nói trước đám đông thật ngượng.);
+578|Unit 07 Tính từ|情けない|なさけない|Đáng thương, thảm hại, đáng chán|Tự trách bản thân vì làm việc quá kém.|自分が情けない。(Thấy bản thân thật thảm hại/kém cỏi.);
+579|Unit 07 Tính từ|図々しい|ずうずうしい|Mặt dày, trơ trẽn, vô duyên|Không mời mà tự nhiên ăn hết đồ của người khác.|図々しい人。(Người mặt dày/vô duyên.);
+580|Unit 07 Tính từ|怪しい|あやしい|Đáng ngờ, khả nghi|Người lạ lảng vảng trước cửa nhà.|怪しい男。(Người đàn ông khả nghi.);
+581|Unit 07 Tính từ|恐ろしい|おそろしい|Đáng sợ, kinh khủng|Cơn động đất kinh hoàng.|恐ろしい事件。(Vụ án kinh hoàng.);
+582|Unit 07 Tính từ|すごい|すごい|Tuyệt vời, kinh khủng (mức độ mạnh)|Kỹ năng siêu đẳng hoặc trời lạnh kinh khủng.|すごいスピード。(Tốc độ kinh khủng.);
+583|Unit 07 Tính từ|素晴らしい|すばらしい|Tuyệt vời, xuất sắc|Cảnh đẹp tuyệt trần.|素晴らしい景色。(Khung cảnh tuyệt vời.);
+584|Unit 07 Tính từ|見事|みごと|Tuyệt diệu, ngoạn mục|Cú sút ghi bàn đẹp mắt.|見事な演技。(Màn diễn xuất ngoạn mục.);
+585|Unit 07 Tính từ|立派|りっぱ|Đứng đắn, khang trang, xuất sắc|Ngôi nhà khang trang hoặc con người trưởng thành.|立派な大人になる。(Trở thành người lớn đứng đắn.);
+586|Unit 07 Tính từ|優秀|ゆうしゅう|Ưu tú, xuất sắc|Học sinh giỏi toàn diện.|優秀な成績。(Thành tích xuất sắc.);
+587|Unit 07 Tính từ|器用|きよう|Khéo tay, khéo léo|Làm đồ thủ công cực kỳ khéo.|手先が器用だ。(Đôi tay khéo léo.);
+588|Unit 07 Tính từ|不器用|ぶきよう|Vụng về, hậu đậu|Cắt giấy lệch hoặc vụng về trong giao tiếp.|私は不器用だ。(Tôi rất vụng về.);
+589|Unit 07 Tính từ|真面目|まじめ|Chăm chỉ, nghiêm túc, đứng đắn|Học hành nghiêm túc không bao giờ cúp học.|真面目な学生。(Sinh viên nghiêm túc chăm chỉ.);
+590|Unit 07 Tính từ|不真面目|ふまじめ|Không nghiêm túc, lười biếng|Thái độ làm việc thiếu nghiêm túc.|不真面目な態度。(Thái độ thiếu nghiêm túc.);
+591|Unit 07 Tính từ|熱心|ねっしん|Nhiệt tình, hăng hái, say mê|Luyện tập thể thao hăng say.|熱心に勉強する。(Học tập một cách say mê nhiệt tình.);
+592|Unit 07 Tính từ|親切|しんせつ|Tốt bụng, thân thiện, tận tình|Chỉ đường tận tình cho khách du lịch.|親切な人。(Người tốt bụng.);
+593|Unit 07 Tính từ|丁寧|ていねい|Lịch sự, cẩn thận, tỉ mỉ|Gói quà cẩn thận hoặc nói năng lễ phép.|丁寧な言葉遣い。(Cách dùng từ lịch sự.);
+594|Unit 07 Tính từ|失礼|しつれい|Thất lễ, bất lịch sự|Đi muộn không xin lỗi là thất lễ.|失礼なことを言う。(Nói điều bất lịch sự.);
+595|Unit 07 Tính từ|素直|すなお|Ngoan ngoãn, thẳng thắn, biết nghe lời|Tiếp thu lời khuyên một cách chân thành.|素直に謝る。(Thẳng thắn xin lỗi.);
+596|Unit 07 Tính từ|わがまま|わがまま|Ích kỷ, bướng bỉnh, chiều theo ý mình|Chỉ nghĩ đến bản thân không quan tâm người khác.|わがままな子ども。(Đứa trẻ bướng bỉnh đòi hỏi.);
+597|Unit 07 Tính từ|頑固|がんこ|Cứng đầu, bảo thủ|Không bao giờ chịu nghe ý kiến người khác.|頑固な性格。(Tính cách bảo thủ cứng đầu.);
+598|Unit 07 Tính từ|臆病|おくびょう|Nhút nhát, nhát gan|Sợ bóng tối và không dám thử thách.|臆病な性格。(Tính cách nhút nhát.);
+599|Unit 07 Tính từ|積極的|せっきょくてき|Tích cực, chủ động|Chủ động giơ tay phát biểu trong lớp.|積極的に参加する。(Tham gia một cách tích cực.);
+600|Unit 07 Tính từ|消極的|しょうきょくてき|Tiêu cực, thụ động|Ngại ngùng không dám tham gia hoạt động.|消極的な態度。(Thái độ thụ động.);
+601|Unit 07 Tính từ|具体的|ぐたいてき|Cụ thể|Nêu ví dụ rõ ràng cụ thể.|具体的な例を挙げる。(Nêu ví dụ cụ thể.);
+602|Unit 07 Tính từ|抽象的|ちゅうしょうてき|Trừu tượng|Khái niệm khó hình dung.|抽象的な表現。(Cách diễn đạt trừu tượng.);
+603|Unit 07 Tính từ|一般的|いっぱんてき|Phổ biến, thông thường|Quan điểm chung của số đông.|一般的な考え方。(Cách suy nghĩ phổ biến.);
+604|Unit 07 Tính từ|専門的|せんもんてき|Chuyên môn, chuyên sâu|Kiến thức chuyên ngành sâu rộng.|専門的な知識。(Kiến thức chuyên môn.);
+605|Unit 07 Tính từ|国際的|こくさいてき|Mang tính quốc tế|Thành phố giao lưu quốc tế sôi động.|国際的な都市。(Thành phố quốc tế.);
+606|Unit 07 Tính từ|健康的|けんこうてき|Lành mạnh, tốt cho sức khỏe|Chế độ ăn uống sinh hoạt lành mạnh.|健康的な生活。(Cuộc sống lành mạnh.);
+607|Unit 07 Tính từ|理想的|りそうてき|Lý tưởng|Môi trường làm việc hoàn hảo lý tưởng.|理想的な環境。(Môi trường lý tưởng.);
+608|Unit 07 Tính từ|現実的|げんじつてき|Thực tế, thiết thực|Kế hoạch khả thi sát thực tế.|現実的な計画。(Kế hoạch thực tế.);
+609|Unit 07 Tính từ|自然|しぜん|Tự nhiên, thiên nhiên|Nụ cười tự nhiên không gượng gạo.|自然な笑顔。(Nụ cười tự nhiên.);
+610|Unit 07 Tính từ|人工|じんこう|Nhân tạo|Hồ nước nhân tạo do con người xây.|人工の湖。(Hồ nhân tạo.);
+611|Unit 07 Tính từ|確か|たしか|Chắc chắn, xác thực|Thông tin chính xác đáng tin cậy.|確かな情報。(Thông tin chắc chắn.);
+612|Unit 07 Tính từ|曖昧|あいまい|Mơ hồ, mập mờ, không rõ ràng|Câu trả lời nước đôi không dứt khoát.|曖昧な返事。(Câu trả lời mập mờ.);
+613|Unit 07 Tính từ|正確|せいかく|Chính xác|Đồng hồ chạy chuẩn xác từng giây.|正確な時間。(Thời gian chính xác.);
+614|Unit 07 Tính từ|適当|てきとう|Thích hợp, vừa phải (hoặc qua loa)|Chọn cỡ giày vừa vặn thích hợp.|適当な大きさ。(Kích cỡ thích hợp.);
+615|Unit 07 Tính từ|適切|てきせつ|Thích đáng, phù hợp|Dùng từ ngữ chuẩn xác đúng ngữ cảnh.|適切な表現。(Cách diễn đạt phù hợp.);
+616|Unit 07 Tính từ|必要|ひつよう|Cần thiết|Vật dụng thiết yếu khi đi du lịch.|必要な書類。(Tài liệu cần thiết.);
+617|Unit 07 Tính từ|不要|ふよう|Không cần thiết|Đồ đạc thừa thãi không dùng tới.|不要なものを捨てる。(Vứt bỏ những thứ không cần thiết.);
+618|Unit 07 Tính từ|重要|じゅうよう|Quan trọng|Cuộc họp quan trọng quyết định dự án.|重要な会議。(Cuộc họp quan trọng.);
+619|Unit 07 Tính từ|重大|じゅうだい|Trọng đại, nghiêm trọng|Sai lầm nghiêm trọng gây hậu quả lớn.|重大な事故。(Tai nạn nghiêm trọng.);
+620|Unit 07 Tính từ|貴重|きちょう|Quý giá, quý báu|Kinh nghiệm quý báu không gì mua được.|貴重な経験。(Kinh nghiệm quý báu.);
+621|Unit 07 Tính từ|豪華|ごうか|Xa hoa, lộng lẫy, sang trọng|Bữa tiệc thịnh soạn sang trọng.|豪華な料理。(Món ăn sang trọng thịnh soạn.);
+622|Unit 07 Tính từ|地味|じみ|Giản dị, trầm, kém nổi bật|Màu sắc nhã nhặn không sặc sỡ.|地味な服。(Quần áo giản dị/tối màu.);
+623|Unit 07 Tính từ|派手|はで|Sặc sỡ, lòe loẹt, phô trương|Trang phục màu sắc rực rỡ nổi bật.|派手な色。(Màu sắc sặc sỡ.);
+624|Unit 07 Tính từ|清潔|せいけつ|Sạch sẽ, vệ sinh|Phòng bếp luôn giữ sạch sẽ gọn gàng.|清潔な部屋。(Căn phòng sạch sẽ.);
+625|Unit 07 Tính từ|不潔|ふけつ|Bẩn thỉu, mất vệ sinh|Môi trường ô nhiễm mất vệ sinh.|不潔な場所。(Nơi mất vệ sinh.);
+626|Unit 07 Tính từ|快適|かいてき|Thoải mái, dễ chịu|Không gian sống tiện nghi mát mẻ.|快適な生活。(Cuộc sống thoải mái.);
+627|Unit 07 Tính từ|不便|ふべん|Bất tiện|Xa nhà ga nên đi lại bất tiện.|交通が不便だ。(Giao thông bất tiện.);
+628|Unit 07 Tính từ|便利|べんり|Tiện lợi|Gần siêu thị và ga tàu rất tiện lợi.|便利な場所。(Nơi tiện lợi.);
+629|Unit 07 Tính từ|安全|あんぜん|An toàn|Khu phố an ninh tốt an toàn.|安全な道。(Con đường an toàn.);
+630|Unit 07 Tính từ|危険|きけん|Nguy hiểm|Khu vực cấm vào vì nguy hiểm.|危険な場所。(Nơi nguy hiểm.);
+631|Unit 07 Tính từ|複雑|ふくざつ|Phức tạp|Cấu trúc máy móc rắc rối phức tạp.|複雑な問題。(Vấn đề phức tạp.);
+632|Unit 07 Tính từ|単純|たんじゅん|Đơn giản, đơn thuần|Quy tắc chơi đơn giản dễ hiểu.|単純な作業。(Công việc đơn giản.);
+633|Unit 07 Tính từ|簡単|かんたん|Đơn giản, dễ dàng|Bài kiểm tra dễ làm.|簡単な問題。(Câu hỏi dễ.);
+634|Unit 07 Tính từ|困難|こんなん|Khó khăn, gian nan|Vượt qua thử thách gian nan.|困難な状況。(Tình huống khó khăn.);
+635|Unit 07 Tính từ|可能|かのう|Có thể, khả thi|Kế hoạch hoàn toàn khả thi.|実現が可能だ。(Có thể thực hiện được.);
+636|Unit 07 Tính từ|不可能|ふかのう|Không thể, bất khả thi|Điều không thể thực hiện nổi.|それは不可能だ。(Điều đó là bất khả thi.);
+637|Unit 07 Tính từ|無理|むり|Vô lý, quá sức, không thể|Làm việc quá sức ảnh hưởng sức khỏe.|無理をしないでください。(Xin đừng làm việc quá sức.);
+638|Unit 07 Tính từ|無駄|むだ|Lãng phí, vô ích|Tiêu tiền lãng phí vào đồ không dùng.|お金を無駄にする。(Lãng phí tiền bạc.);
+639|Unit 07 Tính từ|平気|へいき|Bình thản, không hề hấn gì|Bị ngã nhưng đứng dậy bình thản như không.|寒くても平気だ。(Dù lạnh cũng chẳng hề hấn gì.);
+640|Unit 07 Tính từ|得意|とくい|Giỏi, sở trường, tự hào|Môn tiếng Anh là sở trường của tôi.|料理が得意だ。(Giỏi nấu ăn.);
+641|Unit 07 Tính từ|苦手|にがて|Kém, yếu, không hợp (sở đoản)|Tôi rất kém môn toán.|数学が苦手だ。(Kém môn toán.);
+642|Unit 07 Tính từ|夢中|むちゅう|Say mê, mải mê|Mải mê đọc truyện quên cả giờ ăn.|ゲームに夢中になる。(Mải mê chơi game.);
+643|Unit 07 Tính từ|平ら|たいら|Bằng phẳng|Mặt đất bằng phẳng dễ đi.|平らな土地。(Vùng đất bằng phẳng.);
+644|Unit 07 Tính từ|急|きゅう|Gấp, đột ngột, dốc|Việc đột xuất hoặc con dốc đứng.|急な坂道。(Con đường dốc đứng.);
+645|Unit 07 Tính từ|奇妙|きみょう|Kỳ lạ, kỳ quái|Tiếng động lạ phát ra từ căn phòng trống.|奇妙な音。(Âm thanh kỳ lạ.);
+646|Unit 07 Tính từ|不思議|ふしぎ|Kỳ diệu, bí ẩn, lạ lùng|Hiện tượng thiên nhiên kỳ bí.|不思議な話。(Câu chuyện kỳ bí.);
+647|Unit 07 Tính từ|特別|とくべつ|Đặc biệt|Ngày kỷ niệm đặc biệt của hai người.|特別な日。(Ngày đặc biệt.);
+648|Unit 07 Tính từ|普通|ふつう|Bình thường, thông thường|Cuộc sống bình dị thường ngày.|普通の生活。(Cuộc sống bình thường.);
+649|Unit 07 Tính từ|主な|おもな|Chủ yếu, chính|Nguyên nhân chính của vụ việc.|主な理由。(Lý do chủ yếu.);
+650|Unit 07 Tính từ|様々な|さまざまな|Đa dạng, đủ loại|Nhiều nền văn hóa khác nhau trên thế giới.|様々な国。(Nhiều quốc gia khác nhau.);
+651|Unit 07 Tính từ|豊かな|ゆたかな|Giàu có, phong phú|Trí tưởng tượng phong phú.|豊かな想像力。(Trí tưởng tượng phong phú.);
+652|Unit 07 Tính từ|新鮮|しんせん|Tươi mới, tươi sống|Rau củ vừa hái tươi ngon.|新鮮な野菜。(Rau tươi.);
+653|Unit 07 Tính từ|豊富|ほうふ|Phong phú, dồi dào|Tài nguyên thiên nhiên dồi dào.|経験が豊富だ。(Kinh nghiệm phong phú.);
+654|Unit 07 Tính từ|十分|じゅうぶん|Đầy đủ, trọn vẹn|Thời gian chuẩn bị hoàn toàn đầy đủ.|十分な時間。(Thời gian đầy đủ.);
+655|Unit 07 Tính từ|不十分|ふじゅうぶん|Chưa đầy đủ, thiếu sót|Giải thích còn sơ sài chưa đủ.|説明が不十分だ。(Giải thích chưa đầy đủ.);
+656|Unit 07 Tính từ|明らか|あきらか|Rõ ràng, minh bạch|Sự thật đã quá rõ ràng.|明らかな間違い。(Lỗi sai rõ ràng.);
+657|Unit 07 Tính từ|愉快|ゆかい|Vui vẻ, sảng khoái|Cuộc trò chuyện vui vẻ sảng khoái.|愉快な仲間。(Những người bạn vui vẻ.);
+658|Unit 07 Tính từ|不快|ふかい|Khó chịu, bực bội|Cảm giác khó chịu khi trời nồm ẩm.|不快な気分。(Tâm trạng khó chịu.);
+659|Unit 07 Tính từ|退屈|たいくつ|Buồn chán, tẻ nhạt|Ở nhà không có việc gì làm thấy chán.|退屈な授業。(Tiết học tẻ nhạt.);
+660|Unit 07 Tính từ|面倒|めんどう|Phiền phức, rắc rối|Thủ tục giấy tờ rắc rối mất thời gian.|面倒な手続き。(Thủ tục phiền phức.)
+`);
+ADD_Q("u7_1","Unit 07: Luyện tập Tính từ (541–660)","Tính từ miêu tả tính cách, trạng thái & mức độ","試合に負けてとても（　）。|くやしい,なつかしい,うらやましい,まぶしい|0|Thua trận nên tiếc nuối ấm ức: 悔しい;手先が（　）ので、料理が上手だ。|きよう,ぶきよう,がんこ,おくびょう|0|Khéo tay: 手先が器用だ;イベントに（　）参加する。|せっきょくてきに,しょうきょくてきに,ちゅうしょうてきに,ぐたいてきに|0|Tham gia tích cực: 積極的に参加する;あの人は（　）が豊富だ。|けいけん,しんせん,ゆたか,じゅうぶん|0|Kinh nghiệm phong phú: 経験が豊富だ;手続きが（　）で時間がかかる。|めんどう,たいくつ,ゆかい,あきらか|0|Thủ tục phiền phức: 手続きが面倒だ");
+ADD_V(`
+661|Unit 08 Phó từ|いよいよ|いよいよ|Cuối cùng thì, rốt cuộc, càng ngày càng|Thời khắc mong đợi suốt bao ngày đã tới.|いよいよ明日は試験の日だ。(Cuối cùng ngày mai cũng là ngày thi.);
+662|Unit 08 Phó từ|ついに|ついに|Cuối cùng, rốt cuộc (sau nhiều nỗ lực/chờ đợi)|Sau bao cố gắng rốt cuộc đã thành công.|ついに夢がかなった。(Cuối cùng ước mơ cũng thành hiện thực.);
+663|Unit 08 Phó từ|とうとう|とうとう|Rốt cuộc, cuối cùng thì (kết quả đến sau thời gian dài)|Trời âm u mãi rốt cuộc cũng đổ mưa.|とうとう雨が降り出した。(Rốt cuộc trời cũng bắt đầu mưa.);
+664|Unit 08 Phó từ|ようやく|ようやく|Cuối cùng thì, mãi mới (đạt được sau khó khăn)|Mãi mới tìm ra được căn phòng.|ようやく部屋が見つかった。(Mãi mới tìm được phòng.);
+665|Unit 08 Phó từ|やがて|やがて|Chẳng bao lâu nữa, rồi thì|Thời gian trôi qua chẳng mấy chốc mùa xuân tới.|やがて春が来る。(Chẳng bao lâu nữa mùa xuân sẽ tới.);
+666|Unit 08 Phó từ|まもなく|まもなく|Chẳng bao lâu nữa, sắp sửa|Tàu sắp cập bến trong chốc lát.|まもなく電車が参ります。(Tàu sắp đến nơi.);
+667|Unit 08 Phó từ|たちまち|たちまち|Ngay lập tức, trong nháy mắt|Tin đồn lan truyền đi trong chớp mắt.|うわさはたちまち広まった。(Tin đồn lan rộng trong nháy mắt.);
+668|Unit 08 Phó từ|あっという間に|あっというまに|Trong chớp mắt, thoáng cái|Chưa kịp thốt lên tiếng 'Á' thời gian đã trôi qua.|夏休みはあっという間に終わった。(Kỳ nghỉ hè kết thúc trong chớp mắt.);
+669|Unit 08 Phó từ|いつの間にか|いつのまにか|Lúc nào không hay|Tập trung làm việc trời tối lúc nào chẳng hay.|いつの間にか眠っていた。(Ngủ thiếp đi lúc nào không hay.);
+670|Unit 08 Phó từ|いきなり|いきなり|Đột nhiên, bất thình lình, ngang nhiên|Không báo trước mà bất ngờ hành động.|いきなり後ろから声をかけられた。(Bất thình lình bị gọi từ phía sau.);
+671|Unit 08 Phó từ|突然|とつぜん|Đột nhiên, bỗng nhiên|Trời đang nắng bỗng dưng mưa rào.|突然雨が降り出した。(Trời bỗng nhiên đổ mưa.);
+672|Unit 08 Phó từ|偶然|ぐうぜん|Tình cờ, ngẫu nhiên|Không hẹn trước mà tình cờ gặp bạn ở ga.|駅で偶然友達に会った。(Tình cờ gặp bạn ở nhà ga.);
+673|Unit 08 Phó từ|わざと|わざと|Cố tình, cố ý|Biết sai mà vẫn cố tình làm.|わざと間違えた。(Cố tình làm sai.);
+674|Unit 08 Phó từ|わざわざ|わざわざ|Cất công, lặn lội|Không quản đường xa cất công đến thăm.|わざわざ来てくれてありがとう。(Cảm ơn bạn đã cất công đến đây.);
+675|Unit 08 Phó từ|せっかく|せっかく|Cất công, hiếm hoi, uổng công|Cất công nấu ăn mà bạn lại không đến.|せっかく作ったのに食べてくれなかった。(Cất công nấu mà chẳng chịu ăn cho.);
+676|Unit 08 Phó từ|あいにく|あいにく|Không may là, đáng tiếc là|Đúng lúc cần thì lại vắng mặt.|あいにく社長は外出中です。(Đáng tiếc là giám đốc đang ra ngoài.);
+677|Unit 08 Phó từ|やはり・やっぱり|やはり|Quả nhiên là, vẫn là|Đúng như dự đoán ban đầu.|やはり彼は来なかった。(Quả nhiên là anh ấy đã không đến.);
+678|Unit 08 Phó từ|さすが|さすが|Quả nhiên là, đúng là (khen ngợi)|Đúng là người giỏi có khác.|さすがプロの仕事は違う。(Quả nhiên công việc của dân chuyên nghiệp có khác.);
+679|Unit 08 Phó từ|まさか|まさか|Chẳng lẽ nào, không ngờ tới|Không thể tin nổi chuyện đó lại xảy ra.|まさか彼が優勝するとは思わなかった。(Không ngờ anh ấy lại vô địch.);
+680|Unit 08 Phó từ|とにかく|とにかく|Dù sao đi nữa, trước hết là|Chưa cần bàn nhiều, cứ thử làm trước đã.|とにかくやってみよう。(Dù sao thì cứ thử làm xem sao.);
+681|Unit 08 Phó từ|ともかく|ともかく|Khoan hãy bàn chuyện khác, dù sao thì|Giá cả tính sau, quan trọng là chất lượng.|値段はともかく、デザインがいい。(Giá cả khoan hãy bàn, thiết kế rất đẹp.);
+682|Unit 08 Phó từ|少なくとも|すくなくとも|Ít nhất thì|Tối thiểu cũng phải mất 1 tiếng.|少なくとも1時間はかかる。(Ít nhất cũng mất 1 tiếng.);
+683|Unit 08 Phó từ|せいぜい|せいぜい|Cùng lắm là, tối đa là|Nhiều nhất cũng chỉ được 5 người thôi.|せいぜい5人ぐらいだろう。(Cùng lắm chắc khoảng 5 người.);
+684|Unit 08 Phó từ|なるべく|なるべく|Cố gắng hết sức có thể, càng... càng tốt|Cố gắng đi ngủ sớm nhất có thể.|なるべく早く寝るようにする。(Cố gắng đi ngủ sớm nhất có thể.);
+685|Unit 08 Phó từ|できるだけ|できるだけ|Cố gắng hết khả năng|Làm hết mức có thể trong khả năng.|できるだけ頑張ります。(Tôi sẽ cố gắng hết sức có thể.);
+686|Unit 08 Phó từ|ぜひ|ぜひ|Nhất định, rất mong|Rất mong bạn đến chơi nhà.|ぜひ遊びに来てください。(Nhất định hãy đến chơi nhé.);
+687|Unit 08 Phó từ|きっと|きっと|Chắc chắn, nhất định (suy đoán tin tưởng)|Ngày mai trời nhất định sẽ nắng.|明日はきっと晴れるだろう。(Ngày mai chắc chắn trời sẽ nắng.);
+688|Unit 08 Phó từ|おそらく|おそらく|Có lẽ, e rằng (xác suất cao)|Có lẽ anh ấy sẽ không tới đâu.|おそらく彼は来ないだろう。(Có lẽ anh ấy sẽ không đến đâu.);
+689|Unit 08 Phó từ|もしかしたら|もしかしたら|Biết đâu chừng, có khi nào|Biết đâu ngày mai tuyết sẽ rơi.|もしかしたら明日は雪が降るかもしれない。(Biết đâu ngày mai tuyết sẽ rơi.);
+690|Unit 08 Phó từ|まるで|まるで|Cứ như là, hoàn toàn giống như|Tuyết trắng xóa cứ như là trong tranh.|まるで夢のようだ。(Cứ như là một giấc mơ vậy.);
+691|Unit 08 Phó từ|ちょうど|ちょうど|Vừa đúng, vừa vặn|Đến ga vừa đúng lúc tàu chạy.|ちょうど電車が来た。(Vừa đúng lúc tàu tới.);
+692|Unit 08 Phó từ|ぴったり|ぴったり|Vừa khít, đúng phóc, ăn ý|Chiếc áo vừa khít với cơ thể.|サイズがぴったり合う。(Kích cỡ vừa khít.);
+693|Unit 08 Phó từ|そっくり|そっくり|Giống y hệt|Con trai giống y hệt bố.|父親にそっくりだ。(Giống hệt bố.);
+694|Unit 08 Phó từ|はっきり|はっきり|Rõ ràng, rành mạch|Nói to và rõ ràng.|はっきり言う。(Nói rõ ràng.);
+695|Unit 08 Phó từ|ぼんやり|ぼんやり|Mơ hồ, lơ đãng, thẫn thờ|Ngồi thẫn thờ nhìn ra cửa sổ.|ぼんやり窓の外を見る。(Nhìn thẫn thờ ra ngoài cửa sổ.);
+696|Unit 08 Phó từ|うっかり|うっかり|Lơ đễnh, sơ ý, vô tình quên|Sơ ý quên mất cuộc hẹn hôm nay.|うっかり約束を忘れていた。(Sơ ý quên mất cuộc hẹn.);
+697|Unit 08 Phó từ|がっかり|がっかり|Thất vọng, chán nản|Thi trượt nên thất vọng tràn trề.|試験に落ちてがっかりした。(Thi trượt nên thất vọng.);
+698|Unit 08 Phó từ|しっかり|しっかり|Chắc chắn, vững vàng, chăm chỉ|Nắm chặt tay vịn hoặc học hành nghiêm túc.|しっかり勉強しなさい。(Hãy học hành cho đàng hoàng chắc chắn.);
+699|Unit 08 Phó từ|すっきり|すっきり|Sảng khoái, nhẹ nhõm, gọn gàng|Tắm xong thấy người nhẹ nhõm sảng khoái.|お風呂に入ってすっきりした。(Tắm xong thấy sảng khoái hẳn.);
+700|Unit 08 Phó từ|さっぱり|さっぱり|Thanh đạm, sảng khoái, hoàn toàn không|Vị thanh mát hoặc hoàn toàn không hiểu gì.|さっぱりわからない。(Hoàn toàn không hiểu gì cả.);
+701|Unit 08 Phó từ|ぐっすり|ぐっすり|Ngủ say giấc, ngủ ngon lành|Mệt quá nên ngủ một mạch ngon lành.|昨夜はぐっすり眠った。(Tối qua tôi đã ngủ rất ngon giấc.);
+702|Unit 08 Phó từ|にっこり|にっこり|Mỉm cười tươi tắn|Em bé mỉm cười thật đáng yêu.|赤ちゃんがにっこり笑った。(Em bé mỉm cười tươi.);
+703|Unit 08 Phó từ|どきどき|どきどき|Hồi hộp, tim đập thình thịch|Trước khi lên sân khấu tim đập thình thịch.|発表の前で胸がどきどきする。(Trước khi phát biểu tim đập thình thịch.);
+704|Unit 08 Phó từ|わくわく|わくわく|Háo hức, phấn khích|Sắp được đi du lịch nên lòng háo hức.|旅行の前日はわくわくする。(Ngày trước chuyến du lịch thật háo hức.);
+705|Unit 08 Phó từ|いらいら|いらいら|Sốt ruột, bực bội, cáu kỉnh|Tắc đường mãi không đi được nên bực bội.|渋滞でいらいらする。(Bực bội vì tắc đường.);
+706|Unit 08 Phó từ|ぺらぺら|ぺらぺら|Trôi chảy, lưu loát (ngoại ngữ)|Nói tiếng Nhật lưu loát như người bản xứ.|日本語がぺらぺらだ。(Nói tiếng Nhật trôi chảy.);
+707|Unit 08 Phó từ|どんどん|どんどん|Liên tục, nhanh chóng, ào ào|Tiếng Nhật tiến bộ vùn vụt.|日本語がどんどん上手になる。(Tiếng Nhật giỏi lên nhanh chóng.);
+708|Unit 08 Phó từ|だんだん|だんだん|Dần dần, từng chút một|Trời dần dần ấm lên.|だんだん暖かくなってきた。(Trời dần dần ấm lên rồi.);
+709|Unit 08 Phó từ|ますます|ますます|Càng ngày càng|Trời càng ngày càng lạnh hơn.|ますます寒くなる。(Trời càng ngày càng lạnh.);
+710|Unit 08 Phó từ|ほとんど|ほとんど|Hầu hết, hầu như (không)|Bài tập hầu như đã làm xong hết.|宿題はほとんど終わった。(Bài tập về nhà hầu như đã xong.);
+711|Unit 08 Phó từ|めったに|めったに|Hiếm khi (+ phủ định)|Bận quá nên hiếm khi xem tivi.|めったにテレビを見ない。(Hiếm khi xem tivi.);
+712|Unit 08 Phó từ|まったく|まったく|Hoàn toàn (không), thật sự là|Hoàn toàn không biết chuyện đó.|まったく知らなかった。(Hoàn toàn không biết.);
+713|Unit 08 Phó từ|決して|けっして|Nhất quyết (không), tuyệt đối (không)|Tuyệt đối không bỏ cuộc.|決してあきらめない。(Tuyệt đối không bỏ cuộc.);
+714|Unit 08 Phó từ|必ずしも|かならずしも|Không hẳn là, chưa chắc đã|Người giàu chưa chắc đã hạnh phúc.|お金持ちが必ずしも幸せとは限らない。(Người giàu chưa chắc đã hạnh phúc.);
+715|Unit 08 Phó từ|非常に|ひじょうに|Vô cùng, rất, cực kỳ|Kỳ thi lần này vô cùng khó.|非常に難しい問題。(Câu hỏi vô cùng khó.);
+716|Unit 08 Phó từ|かなり|かなり|Khá là, tương đối nhiều|Tiếng Nhật của bạn khá giỏi đấy.|日本語がかなり上手だ。(Tiếng Nhật khá giỏi.);
+717|Unit 08 Phó từ|ずいぶん|ずいぶん|Khá, rất, nhiều (vượt mức tưởng tượng)|Trời đã lạnh lên nhiều rồi nhỉ.|ずいぶん寒くなりましたね。(Trời đã lạnh lên nhiều rồi nhỉ.);
+718|Unit 08 Phó từ|相当|そうとう|Tương đương, khá là, đáng kể|Để làm xong việc này tốn khá nhiều thời gian.|相当な時間がかかる。(Tốn khá nhiều thời gian.);
+719|Unit 08 Phó từ|多少|たしょう|Ít nhiều, một chút|Ít nhiều gì cũng biết tiếng Anh.|英語は多少話せる。(Có thể nói tiếng Anh đôi chút.);
+720|Unit 08 Phó từ|わずかに|わずかに|Một chút xíu, không đáng kể|Tỷ lệ tăng chỉ một chút xíu.|わずかに増えた。(Tăng lên một chút xíu.);
+721|Unit 08 Phó từ|すべて|すべて|Tất cả, toàn bộ|Tất cả mọi người đều đồng ý.|すべて準備ができた。(Tất cả đã chuẩn bị xong.);
+722|Unit 08 Phó từ|互い|たがい|Lẫn nhau, qua lại|Hai bên giúp đỡ lẫn nhau.|お互いに助け合う。(Giúp đỡ lẫn nhau.);
+723|Unit 08 Phó từ|直接|ちょくせつ|Trực tiếp|Gặp mặt trực tiếp để nói chuyện.|直接会って話す。(Gặp trực tiếp để nói chuyện.);
+724|Unit 08 Phó từ|間接|かんせつ|Gián tiếp|Nghe gián tiếp qua người khác.|間接的に聞く。(Nghe gián tiếp.);
+725|Unit 08 Phó từ|主に|おもに|Chủ yếu là|Chủ yếu học ngữ pháp và từ vựng.|主に野菜を食べる。(Chủ yếu ăn rau.);
+726|Unit 08 Phó từ|特に|とくに|Đặc biệt là|Thích hoa quả, đặc biệt là dâu tây.|果物の中で特にいちごが好きだ。(Trong các loại quả đặc biệt thích dâu tây.);
+727|Unit 08 Phó từ|別に|べつに|Không có gì đặc biệt (+ phủ định)|Không có lý do gì đặc biệt cả.|別に理由はない。(Không có lý do gì đặc biệt.);
+728|Unit 08 Phó từ|急に|きゅうに|Đột ngột, bỗng nhiên|Bỗng nhiên bụng đau dữ dội.|急にお腹が痛くなった。(Bỗng nhiên bị đau bụng.);
+729|Unit 08 Phó từ|徐々に|じょじょに|Dần dần, từ từ|Tình hình đang từ từ cải thiện.|徐々に回復している。(Đang hồi phục dần dần.);
+730|Unit 08 Phó từ|再び|ふたたび|Lại lần nữa, tái diễn|Lại một lần nữa đến thăm Nhật Bản.|再び日本を訪れる。(Lại đến thăm Nhật Bản lần nữa.);
+731|Unit 08 Phó từ|すでに|すでに|Đã, rồi (trang trọng hơn もう)|Tàu đã rời bến rồi.|電車はすでに出発した。(Tàu đã xuất phát rồi.);
+732|Unit 08 Phó từ|やがて|やがて|Chẳng bao lâu nữa|Mùa đông qua chẳng bao lâu hoa nở.|やがて花が咲く。(Chẳng bao lâu hoa sẽ nở.);
+733|Unit 08 Phó từ|かつて|かつて|Trước đây, đã từng|Nơi này trước đây từng là biển.|ここはかつて海だった。(Nơi này trước đây từng là biển.);
+734|Unit 08 Phó từ|現在|げんざい|Hiện tại|Hiện tại đang sống ở Osaka.|現在、大阪に住んでいる。(Hiện tại đang sống ở Osaka.);
+735|Unit 08 Phó từ|将来|しょうらい|Tương lai|Tương lai muốn làm việc ở Nhật.|将来は日本で働きたい。(Tương lai muốn làm việc ở Nhật.);
+736|Unit 08 Phó từ|すなわち|すなわち|Tức là, có nghĩa là|Tokyo, tức là thủ đô của Nhật Bản.|東京、すなわち日本の首都。(Tokyo, tức là thủ đô của Nhật Bản.);
+737|Unit 08 Phó từ|つまり|つまり|Tóm lại là, nói cách khác|Nói tóm lại là kế hoạch bị hủy.|つまり、中止ということだ。(Tóm lại là bị hủy bỏ.);
+738|Unit 08 Phó từ|要するに|ようするに|Nói tóm lại, cốt lõi là|Nói ngắn gọn lại là không đủ tiền.|要するにお金がないのだ。(Nói tóm lại là không có tiền.);
+739|Unit 08 Phó từ|ただし|ただし|Tuy nhiên, với điều kiện là|Miễn phí vào cửa, tuy nhiên trẻ em phải đi cùng người lớn.|入場は無料です。ただし、予約が必要です。(Vào cửa miễn phí. Tuy nhiên cần đặt trước.);
+740|Unit 08 Phó từ|もっとも|もっとも|Tuy nhiên, nói vậy nhưng (bổ sung ngoại lệ)|Tôi thích mùa hè, nói vậy nhưng nóng quá cũng mệt.|夏が好きだ。もっとも、暑すぎるのは困る。(Tôi thích mùa hè. Tuy nhiên nóng quá thì cũng mệt.);
+741|Unit 08 Phó từ|したがって|したがって|Do đó, vì vậy|Trời bão, do đó trường nghỉ học.|台風が近づいている。したがって、明日は休校だ。(Bão đang đến gần. Do đó ngày mai nghỉ học.);
+742|Unit 08 Phó từ|ところが|ところが|Thế nhưng mà (kết quả trái ngược bất ngờ)|Cứ tưởng trời nắng, thế nhưng lại mưa to.|晴れると思った。ところが、雨が降った。(Tưởng trời nắng. Thế nhưng lại mưa.);
+743|Unit 08 Phó từ|それとも|それとも|Hay là (dùng trong câu hỏi lựa chọn)|Uống cà phê hay là uống trà?|コーヒーにしますか、それとも紅茶にしますか。(Bạn dùng cà phê hay là trà?);
+744|Unit 08 Phó từ|あるいは|あるいは|Hoặc là, hay là|Đi bằng tàu điện hoặc là xe buýt.|電車、あるいはバスで行く。(Đi bằng tàu điện hoặc là xe buýt.);
+745|Unit 08 Phó từ|むしろ|むしろ|Thà... còn hơn, đúng hơn là|Không ghét mà đúng hơn là thích.|嫌いというより、むしろ好きだ。(Nói là ghét thì đúng hơn là thích.);
+746|Unit 08 Phó từ|かえって|かえって|Ngược lại, trái lại (tác dụng ngược)|Uống thuốc vào ngược lại còn đau đầu hơn.|薬を飲んだら、かえって悪くなった。(Uống thuốc vào ngược lại còn tệ hơn.);
+747|Unit 08 Phó từ|一応|いちおう|Tạm thời, trước mắt, phòng hờ|Tạm thời kiểm tra lại một lượt cho chắc.|一応確認しておこう。(Tạm thời cứ kiểm tra trước cho chắc.);
+748|Unit 08 Phó từ|一体|いったい|Rốt cuộc là (nhấn mạnh câu hỏi)|Rốt cuộc anh ấy đang nghĩ gì vậy?|一体どうしたんですか。(Rốt cuộc đã có chuyện gì vậy?);
+749|Unit 08 Phó từ|万一|まんいち|Vạn nhất, nhỡ đâu (tình huống xấu)|Nhỡ đâu xảy ra hỏa hoạn hãy chạy ra lối thoát hiểm.|万一火事が起きたら、非常口へ。(Vạn nhất xảy ra hỏa hoạn thì ra lối thoát hiểm.);
+750|Unit 08 Phó từ|仮に|かりに|Giả sử như|Giả sử nếu trúng xổ số bạn sẽ làm gì?|仮に1億円当たったらどうする？(Giả sử trúng 100 triệu yên thì bạn làm gì?);
+751|Unit 08 Phó từ|たとえ|たとえ|Cho dù (đi với ～ても)|Cho dù có thất bại cũng không hối hận.|たとえ失敗しても後悔しない。(Cho dù có thất bại cũng không hối hận.);
+752|Unit 08 Phó từ|まるで|まるで|Cứ như là|Cứ như thật vậy.|まるで本物のようだ。(Cứ như đồ thật vậy.);
+753|Unit 08 Phó từ|さっき|さっき|Lúc nãy, vừa mới đây|Lúc nãy anh Tanaka vừa gọi điện tới.|さっき田中さんから電話があった。(Lúc nãy có điện thoại từ anh Tanaka.);
+754|Unit 08 Phó từ|先ほど|さきほど|Lúc nãy (lịch sự hơn さっき)|Tài liệu đã gửi cho quý khách lúc nãy.|先ほどメールを送りました。(Tôi đã gửi email lúc nãy rồi ạ.);
+755|Unit 08 Phó từ|つい|つい|Vô tình, lỡ (làm điều không định làm)|Đang giảm cân mà lỡ ăn mất miếng bánh ngọt.|ダイエット中なのに、つい食べてしまった。(Đang giảm cân mà lỡ ăn mất rồi.);
+756|Unit 08 Phó từ|思わず|おもわず|Bất giác, vô thức (phản xạ tự nhiên)|Nghe chuyện buồn cười bất giác bật cười.|おかしくて思わず笑ってしまった。(Buồn cười quá nên bất giác bật cười.);
+757|Unit 08 Phó từ|たちまち|たちまち|Trong chớp mắt|Mây đen kéo đến trời tối sầm trong chớp mắt.|空がたちまち暗くなった。(Bầu trời tối sầm lại trong chớp mắt.);
+758|Unit 08 Phó từ|次第に|しだいに|Dần dần, từng bước|Mưa dần dần ngớt.|雨が次第にやんだ。(Mưa dần dần tạnh.);
+759|Unit 08 Phó từ|常に|つねに|Luôn luôn, thường xuyên|Luôn luôn giữ nụ cười trên môi.|常に笑顔を忘れない。(Luôn luôn không quên nụ cười.);
+760|Unit 08 Phó từ|たまに|たまに|Thỉnh thoảng, đôi khi|Thỉnh thoảng đi ăn nhà hàng sang trọng.|たまに外食する。(Thỉnh thoảng đi ăn ngoài.);
+761|Unit 08 Phó từ|めったに|めったに|Hiếm khi (+ phủ định)|Ở vùng này hiếm khi có tuyết rơi.|この辺りはめったに雪が降らない。(Vùng này hiếm khi tuyết rơi.);
+762|Unit 08 Phó từ|依然として|いぜんとして|Vẫn như trước, vẫn y nguyên|Tình hình vẫn chưa có gì thay đổi.|状況は依然として変わらない。(Tình hình vẫn y nguyên không đổi.);
+763|Unit 08 Phó từ|相変わらず|あいかわらず|Vẫn như mọi khi, vẫn thế|Anh ấy vẫn khỏe như mọi khi.|彼は相変わらず元気だ。(Anh ấy vẫn khỏe như mọi khi.);
+764|Unit 08 Phó từ|案の定|あんのじょう|Quả nhiên đúng như dự đoán (thường là điều xấu)|Không mang ô, quả nhiên trời mưa to.|傘を持たずに出たら、案の定雨が降った。(Ra ngoài không mang ô, quả nhiên trời mưa.);
+765|Unit 08 Phó từ|思い切って|おもいきって|Mạnh dạn, đánh liều, quyết tâm|Mạnh dạn tỏ tình hoặc mua món đồ đắt tiền.|思い切って留学することにした。(Quyết tâm mạnh dạn đi du học.);
+766|Unit 08 Phó từ|せっかく|せっかく|Cất công, hiếm có dịp|Hiếm khi mới đến Nhật nên muốn đi nhiều nơi.|せっかく日本に来たのだから旅行したい。(Hiếm khi mới đến Nhật nên tôi muốn đi du lịch.);
+767|Unit 08 Phó từ|せめて|せめて|Ít nhất thì, chí ít là (mong muốn tối thiểu)|Không về được thì chí ít cũng gọi điện thoại về nhà.|せめて電話だけでもしてほしい。(Chí ít cũng mong bạn gọi một cuộc điện thoại.);
+768|Unit 08 Phó từ|到底|とうてい|Hoàn toàn không thể (+ phủ định)|Sức tôi hoàn toàn không thể làm nổi việc đó.|私には到底無理だ。(Với tôi điều đó hoàn toàn bất khả thi.);
+769|Unit 08 Phó từ|まるで|まるで|Hoàn toàn giống như|Cứ như một bức tranh đẹp.|まるで絵のようだ。(Cứ như một bức tranh vậy.);
+770|Unit 08 Phó từ|どうやら|どうやら|Có vẻ như là, hình như là|Trời có vẻ như sắp mưa rồi.|どうやら雨が降りそうだ。(Có vẻ như trời sắp mưa.);
+771|Unit 08 Phó từ|どうやら|どうやら|Cuối cùng cũng xoay xở được|Cuối cùng cũng kịp chuyến tàu cuối.|どうやら終電に間に合った。(Cuối cùng cũng kịp chuyến tàu cuối.);
+772|Unit 08 Phó từ|いかにも|いかにも|Đúng là, quả thật là|Nhìn bề ngoài đúng là người hiền lành.|いかにも優しそうな人だ。(Đúng là người trông có vẻ hiền lành.);
+773|Unit 08 Phó từ|なんといっても|なんといっても|Dù nói gì đi nữa, trên hết vẫn là|Du lịch Nhật Bản dù sao đi nữa ẩm thực vẫn tuyệt nhất.|日本旅行はなんといっても料理が最高だ。(Du lịch Nhật Bản trên hết vẫn là đồ ăn ngon nhất.);
+774|Unit 08 Phó từ|いわゆる|いわゆる|Cái gọi là|Đây chính là cái gọi là tình yêu sét đánh.|これがいわゆる一目惚れだ。(Đây chính là cái gọi là yêu từ cái nhìn đầu tiên.);
+775|Unit 08 Phó từ|あらゆる|あらゆる|Tất cả mọi, mọi|Thử mọi cách có thể.|あらゆる方法を試す。(Thử tất cả mọi phương pháp.);
+776|Unit 08 Phó từ|単なる|たんなる|Chỉ là, đơn thuần là|Đó chỉ là tin đồn thôi.|それは単なるうわさだ。(Đó chỉ là tin đồn đơn thuần thôi.);
+777|Unit 08 Phó từ|わずかな|わずかな|Ít ỏi, chút xíu|Chỉ còn lại chút ít thời gian.|わずかな時間。(Thời gian ít ỏi.);
+778|Unit 08 Phó từ|主な|おもな|Chủ yếu, chính|Nguyên nhân chính.|主な原因。(Nguyên nhân chủ yếu.);
+779|Unit 08 Phó từ|急な|きゅうな|Đột ngột, gấp gáp|Việc bận đột xuất.|急な用事。(Việc bận đột xuất.);
+780|Unit 08 Phó từ|余計な|よけいな|Thừa thãi, không cần thiết|Đừng nói những lời thừa thãi.|余計なことを言うな。(Đừng nói những lời thừa thãi.)
+`);
+ADD_Q("u8_1","Unit 08: Luyện tập Phó từ & Liên từ (661–780)","Phó từ & Liên từ trọng tâm hay xuất hiện trong đề N3","（　）約束を忘れていた。|うっかり,ぐっすり,すっきり,にっこり|0|Sơ ý quên mất: うっかり忘れる;ダイエット中なのに、（　）ケーキを食べてしまった。|つい,ぜひ,きっと,まさか|0|Lỡ làm gì đó ngoài ý muốn: つい～てしまう;薬を飲んだら、（　）頭が痛くなった。|かえって,もっとも,ただし,すなわち|0|Tác dụng ngược lại: かえって;（　）失敗しても後悔しない。|たとえ,仮に,万一,一体|0|Cho dù ～ đi nữa: たとえ～ても;この辺りは（　）雪が降らない。|めったに,ほとんど,かなり,ずいぶん|0|Hiếm khi (+ phủ định): めったに～ない");
+ADD_V(`
+781|Unit 09 Katakana & Ghép|アンケート|アンケート|Bảng khảo sát, điều tra ý kiến|Khảo sát ý kiến khách hàng.|アンケートに答える。(Trả lời bảng khảo sát.);
+782|Unit 09 Katakana & Ghép|アイデア|アイデア|Ý tưởng, sáng kiến|Ý tưởng hay cho dự án mới.|いいアイデアが浮かぶ。(Nảy ra ý tưởng hay.);
+783|Unit 09 Katakana & Ghép|アドバイス|アドバイス|Lời khuyên|Xin lời khuyên từ tiền bối.|先輩にアドバイスをもらう。(Nhận lời khuyên từ tiền bối.);
+784|Unit 09 Katakana & Ghép|イメージ|イメージ|Hình ảnh, ấn tượng, hình dung|Hình dung về tương lai.|将来のイメージ。(Hình dung về tương lai.);
+785|Unit 09 Katakana & Ghép|イベント|イベント|Sự kiện|Tổ chức sự kiện giao lưu văn hóa.|イベントに参加する。(Tham gia sự kiện.);
+786|Unit 09 Katakana & Ghép|エネルギー|エネルギー|Năng lượng|Tiết kiệm năng lượng điện.|エネルギーを節約する。(Tiết kiệm năng lượng.);
+787|Unit 09 Katakana & Ghép|オーバー|オーバー|Vượt quá, nói quá, áo khoác ngoài|Hành lý vượt quá số cân quy định.|重量がオーバーする。(Vượt quá trọng lượng.);
+788|Unit 09 Katakana & Ghép|カット|カット|Cắt (tóc, cảnh phim, chi phí)|Cắt giảm chi phí không cần thiết.|費用をカットする。(Cắt giảm chi phí.);
+789|Unit 09 Katakana & Ghép|カバー|カバー|Bọc lại, che đậy, bù đắp hỗ trợ|Bọc bìa sách hoặc hỗ trợ đồng nghiệp.|本のカバーをかける。(Bọc bìa sách.);
+790|Unit 09 Katakana & Ghép|キャンセル|キャンセル|Hủy bỏ (đặt phòng, vé, hẹn)|Hủy đặt phòng khách sạn.|予約をキャンセルする。(Hủy đặt chỗ.);
+791|Unit 09 Katakana & Ghép|コース|コース|Khóa học, lộ trình, thực đơn trọn gói|Chọn lộ trình leo núi hoặc khóa học.|中級コースに入る。(Vào khóa học trung cấp.);
+792|Unit 09 Katakana & Ghép|コミュニケーション|コミュニケーション|Giao tiếp, truyền đạt|Giao tiếp với người nước ngoài.|コミュニケーションをとる。(Giao tiếp, trao đổi.);
+793|Unit 09 Katakana & Ghép|サイン|サイン|Chữ ký, ký hiệu, dấu hiệu|Ký tên vào hợp đồng hoặc xin chữ ký.|書類にサインする。(Ký tên vào tài liệu.);
+794|Unit 09 Katakana & Ghép|サービス|サービス|Dịch vụ, phục vụ miễn phí|Quán này phục vụ rất chu đáo.|この店はサービスがいい。(Quán này dịch vụ tốt.);
+795|Unit 09 Katakana & Ghép|システム|システム|Hệ thống|Hệ thống đặt vé trực tuyến.|新しいシステムを導入する。(Đưa vào áp dụng hệ thống mới.);
+796|Unit 09 Katakana & Ghép|ショック|ショック|Sốc, cú sốc tinh thần|Bị sốc khi nghe tin bất ngờ.|ショックを受ける。(Bị sốc.);
+797|Unit 09 Katakana & Ghép|スケジュール|スケジュール|Lịch trình, thời gian biểu|Quản lý lịch trình công việc.|スケジュールを立てる。(Lập lịch trình.);
+798|Unit 09 Katakana & Ghép|スタイル|スタイル|Phong cách, vóc dáng|Người có vóc dáng đẹp.|スタイルがいい。(Vóc dáng đẹp.);
+799|Unit 09 Katakana & Ghép|スピード|スピード|Tốc độ|Giảm tốc độ khi vào khúc cua.|スピードを落とす。(Giảm tốc độ.);
+800|Unit 09 Katakana & Ghép|セット|セット|Bộ, cài đặt, làm tóc|Suất ăn theo bộ (hamburger + khoai + nước).|セットで注文する。(Gọi món theo bộ.);
+801|Unit 09 Katakana & Ghép|センス|センス|Gu thẩm mỹ, khiếu, cảm nhận|Người có gu ăn mặc tinh tế.|ファッションのセンスがいい。(Có gu thời trang tốt.);
+802|Unit 09 Katakana & Ghép|ソフト|ソフト|Phần mềm, mềm mại|Cài đặt phần mềm vào máy tính.|パソコンにソフトを入れる。(Cài phần mềm vào máy tính.);
+803|Unit 09 Katakana & Ghép|タイプ|タイプ|Kiểu, mẫu người, đánh máy|Mẫu người lý tưởng của bạn là gì?|好みのタイプ。(Mẫu người yêu thích.);
+804|Unit 09 Katakana & Ghép|タイミング|タイミング|Thời điểm, đúng lúc|Nói chuyện đúng thời điểm thích hợp.|タイミングがいい。(Đúng thời điểm.);
+805|Unit 09 Katakana & Ghép|チャレンジ|チャレンジ|Thử thách, thử sức|Thử sức với lĩnh vực mới.|新しいことにチャレンジする。(Thử thách điều mới.);
+806|Unit 09 Katakana & Ghép|チャンス|チャンス|Cơ hội|Nắm bắt cơ hội ngàn vàng.|チャンスをつかむ。(Nắm bắt cơ hội.);
+807|Unit 09 Katakana & Ghép|データ|データ|Dữ liệu, số liệu|Lưu dữ liệu quan trọng.|データを保存する。(Lưu dữ liệu.);
+808|Unit 09 Katakana & Ghép|テーマ|テーマ|Chủ đề, đề tài|Thảo luận theo chủ đề môi trường.|環境をテーマに話し合う。(Thảo luận với chủ đề môi trường.);
+809|Unit 09 Katakana & Ghép|トップ|トップ|Đứng đầu, hàng đầu|Đạt thành tích đứng đầu lớp.|トップの成績。(Thành tích đứng đầu.);
+810|Unit 09 Katakana & Ghép|トラブル|トラブル|Rắc rối, sự cố|Gặp rắc rối khi đi du lịch.|トラブルに巻き込まれる。(Bị cuốn vào rắc rối.);
+811|Unit 10 Từ ghép & Quán dụng|日当たり|ひあたり|Sự chiếu nắng (hướng nắng)|Căn phòng nhiều ánh nắng mặt trời.|日当たりのいい部屋。(Căn phòng đón nắng tốt.);
+812|Unit 10 Từ ghép & Quán dụng|風通し|かぜとおし|Sự thông gió, thoáng khí|Căn phòng thoáng mát gió lùa.|風通しがいい家。(Ngôi nhà thoáng gió.);
+813|Unit 10 Từ ghép & Quán dụng|人付き合い|ひとづきあい|Giao tiếp xã hội, quan hệ mọi người|Người khéo léo trong giao tiếp xã hội.|人付き合いが上手だ。(Giỏi giao tiếp xã hội.);
+814|Unit 10 Từ ghép & Quán dụng|人手不足|ひとでぶそく|Thiếu nhân lực, thiếu người làm|Quán ăn đang thiếu nhân viên trầm trọng.|店が人手不足で忙しい。(Quán bận rộn vì thiếu nhân lực.);
+815|Unit 10 Từ ghép & Quán dụng|寝不足|ねぶそく|Thiếu ngủ|Học khuya nên hôm nay bị thiếu ngủ.|最近、寝不足が続いている。(Gần đây tình trạng thiếu ngủ kéo dài.);
+816|Unit 10 Từ ghép & Quán dụng|運動不足|うんどうぶそく|Thiếu vận động|Ngồi máy tính nhiều nên thiếu vận động.|運動不足を解消する。(Khắc phục tình trạng thiếu vận động.);
+817|Unit 10 Từ ghép & Quán dụng|自信満々|じしんまんまん|Tràn đầy tự tin|Bước vào phòng thi với vẻ tràn đầy tự tin.|自信満々な態度。(Thái độ tràn đầy tự tin.);
+818|Unit 10 Từ ghép & Quán dụng|一生懸命|いっしょうけんめい|Chăm chỉ hết mình, dốc toàn lực|Học tiếng Nhật bằng cả tâm huyết.|一生懸命勉強する。(Học tập chăm chỉ hết mình.);
+819|Unit 10 Từ ghép & Quán dụng|年中無休|ねんじゅうむきゅう|Mở cửa quanh năm không nghỉ|Cửa hàng tiện lợi mở cửa suốt 365 ngày.|この店は年中無休だ。(Cửa hàng này mở cửa quanh năm.);
+820|Unit 10 Từ ghép & Quán dụng|日帰り旅行|ひがえりりょこう|Chuyến du lịch đi về trong ngày|Cuối tuần đi du lịch trong ngày ở ngoại ô.|日帰り旅行に行く。(Đi du lịch về trong ngày.);
+821|Unit 10 Từ ghép & Quán dụng|待ち合わせ|まちあわせ|Sự hẹn gặp nhau|Hẹn gặp bạn ở trước cửa soát vé nhà ga.|駅で友達と待ち合わせをする。(Hẹn gặp bạn ở nhà ga.);
+822|Unit 10 Từ ghép & Quán dụng|問い合わせ|といあわせ|Sự hỏi thăm thông tin, liên hệ thắc mắc|Gọi điện hỏi thông tin về khóa học.|電話で問い合わせをする。(Liên hệ hỏi thông tin qua điện thoại.);
+823|Unit 10 Từ ghép & Quán dụng|打ち合わせ|うちあわせ|Cuộc họp bàn bạc trước, trao đổi công việc|Họp bàn kế hoạch với khách hàng.|会議の打ち合わせをする。(Họp bàn bạc chuẩn bị.);
+824|Unit 10 Từ ghép & Quán dụng|組み合わせ|くみあわせ|Sự kết hợp, phối hợp|Sự kết hợp màu sắc hài hòa.|色の組み合わせがいい。(Sự kết hợp màu sắc đẹp.);
+825|Unit 10 Từ ghép & Quán dụng|話し合い|はなしあい|Cuộc thảo luận, bàn bạc|Giải quyết vấn đề bằng đối thoại.|話し合いで解決する。(Giải quyết bằng thảo luận.);
+826|Unit 10 Từ ghép & Quán dụng|助け合い|たすけあい|Sự giúp đỡ lẫn nhau|Tinh thần tương thân tương ái lúc khó khăn.|困ったときは助け合いが大切だ。(Lúc khó khăn sự giúp đỡ lẫn nhau rất quan trọng.);
+827|Unit 10 Từ ghép & Quán dụng|付き合い|つきあい|Mối quan hệ giao lưu|Giữ mối quan hệ thân thiết với đồng nghiệp.|職場の付き合い。(Mối quan hệ giao lưu nơi công sở.);
+828|Unit 10 Từ ghép & Quán dụng|見送り|みおくり|Sự tiễn đưa|Cảm ơn mọi người đã ra tận sân bay tiễn.|お見送りありがとうございます。(Cảm ơn vì đã ra tiễn.);
+829|Unit 10 Từ ghép & Quán dụng|出迎え|でむかえ|Sự đón tiếp|Ra ga đón người thân từ quê lên.|空港まで出迎えに行く。(Ra sân bay đón.);
+830|Unit 10 Từ ghép & Quán dụng|手続き|てつづき|Thủ tục (giấy tờ, hành chính)|Làm thủ tục nhập học hoặc gia hạn visa.|入学の手続きをする。(Làm thủ tục nhập học.);
+831|Unit 11 Biểu hiện N3|気がつく|きがつく|Nhận ra, để ý thấy, tỉnh lại|Chợt nhận ra mình để quên chìa khóa.|忘れ物に気がつく。(Nhận ra đồ để quên.);
+832|Unit 11 Biểu hiện N3|気になる|きになる|Bận tâm, lo lắng, tò mò|Cứ bận tâm mãi về kết quả kỳ thi.|試験の結果が気になる。(Lo lắng/bận tâm về kết quả thi.);
+833|Unit 11 Biểu hiện N3|気に入る|きにいる|Ưng ý, thích|Rất ưng ý căn phòng vừa đi xem.|この部屋がとても気に入った。(Tôi rất ưng ý căn phòng này.);
+834|Unit 11 Biểu hiện N3|気をつける|きをつける|Chú ý, cẩn thận|Đi đường cẩn thận xe cộ nhé.|車に気をつけてください。(Hãy cẩn thận xe cộ.);
+835|Unit 11 Biểu hiện N3|気を遣う|きをつかう|Để ý tứ, lo lắng chu đáo cho người khác|Làm việc với người lạ nên hơi căng thẳng giữ ý.|周囲に気を遣う。(Để ý tứ tới mọi người xung quanh.);
+836|Unit 11 Biểu hiện N3|腹が立つ|はらがたつ|Tức giận, bực mình|Thái độ vô lễ làm tôi bực cả mình.|失礼な態度に腹が立つ。(Tức giận vì thái độ thất lễ.);
+837|Unit 11 Biểu hiện N3|頭に来る|あたまにくる|Nổi giận, bốc hỏa lên đầu|Bị lừa nên tức điên lên được.|うそをつかれて頭に来る。(Bị nói dối nên tức điên lên.);
+838|Unit 11 Biểu hiện N3|胸がいっぱい|むねがいっぱい|Tràn ngập cảm xúc (xúc động/no nê)|Xúc động nghẹn ngào không nói nên lời.|感動で胸がいっぱいだ。(Lòng tràn ngập sự xúc động.);
+839|Unit 11 Biểu hiện N3|目上の人|めうえのひと|Người bề trên|Dùng kính ngữ khi nói chuyện với bề trên.|目上の人を敬う。(Kính trọng người bề trên.);
+840|Unit 11 Biểu hiện N3|耳にする|みみにする|Nghe thấy, nghe phong phanh|Nghe phong phanh tin đồn về công ty mới.|そのうわさを耳にした。(Tôi có nghe phong phanh tin đồn đó.);
+841|Unit 11 Biểu hiện N3|口を出す|くちをだす|Xen vào, chõ miệng vào|Đừng xen vào chuyện riêng của người khác.|人のことに口を出すな。(Đừng xen vào chuyện của người khác.);
+842|Unit 11 Biểu hiện N3|手を貸す|てをかす|Giúp một tay, phụ giúp|Bạn bận quá thì tôi phụ giúp một tay nhé.|ちょっと手を貸してください。(Giúp tôi một tay với.);
+843|Unit 11 Biểu hiện N3|役に立つ|やくにたつ|Có ích, hữu ích|Từ vựng N3 rất có ích cho giao tiếp.|この辞書は役に立つ。(Cuốn từ điển này rất hữu ích.);
+844|Unit 11 Biểu hiện N3|間に合う|まにあう|Kịp giờ|Chạy nhanh nên vừa kịp giờ tàu chạy.|電車に間に合う。(Kịp chuyến tàu.);
+845|Unit 11 Biểu hiện N3|無理をする|むりをする|Làm quá sức|Đừng làm việc quá sức kẻo ốm đấy.|無理をしないで休んでください。(Đừng cố quá sức, hãy nghỉ ngơi đi.);
+846|Unit 11 Biểu hiện N3|油断をする|ゆだんをする|Chủ quan, mất cảnh giác|Gần đến đích rồi tuyệt đối không được chủ quan.|最後まで油断をしてはいけない。(Không được chủ quan cho đến phút cuối.);
+847|Unit 11 Biểu hiện N3|迷惑をかける|めいわくをかける|Làm phiền người khác|Xin lỗi vì đã làm phiền bạn.|ご迷惑をおかけしました。(Xin lỗi vì đã làm phiền.);
+848|Unit 11 Biểu hiện N3|お世話になる|おせわになる|Nhận được sự giúp đỡ, chăm sóc|Ở Nhật tôi đã được thầy cô giúp đỡ rất nhiều.|先生にお世話になった。(Đã nhận được sự giúp đỡ của thầy.);
+849|Unit 11 Biểu hiện N3|自慢する|じまんする|Khoe khoang, tự hào|Khoe thành tích học tập của con.|息子を自慢する。(Tự hào khoe con trai.);
+850|Unit 11 Biểu hiện N3|文句を言う|もんくをいう|Phàn nàn, càm ràm|Suốt ngày càm ràm về thời tiết.|文句ばかり言う。(Suốt ngày chỉ biết phàn nàn.);
+851|Unit 12 Tổng hợp N3|環境|かんきょう|Môi trường|Bảo vệ môi trường thiên nhiên.|環境を守る。(Bảo vệ môi trường.);
+852|Unit 12 Tổng hợp N3|資源|しげん|Tài nguyên|Tiết kiệm tài nguyên thiên nhiên.|資源を大切にする。(Trân trọng tài nguyên.);
+853|Unit 12 Tổng hợp N3|節約|せつやく|Tiết kiệm|Tiết kiệm điện và nước sinh hoạt.|電気を節約する。(Tiết kiệm điện.);
+854|Unit 12 Tổng hợp N3|消費|しょうひ|Tiêu dùng, tiêu thụ|Tiêu thụ năng lượng tăng cao vào mùa hè.|エネルギーを消費する。(Tiêu thụ năng lượng.);
+855|Unit 12 Tổng hợp N3|生産|せいさん|Sản xuất|Sản xuất nông sản sạch.|米を生産する。(Sản xuất gạo.);
+856|Unit 12 Tổng hợp N3|輸出|ゆしゅつ|Xuất khẩu|Nhật Bản xuất khẩu ô tô đi khắp thế giới.|車を輸出する。(Xuất khẩu ô tô.);
+857|Unit 12 Tổng hợp N3|輸入|ゆにゅう|Nhập khẩu|Nhập khẩu thực phẩm từ nước ngoài.|食料を輸入する。(Nhập khẩu lương thực.);
+858|Unit 12 Tổng hợp N3|貿易|ぼうえき|Thương mại quốc tế, mậu dịch|Phát triển thương mại giữa hai nước.|日本と貿易をする。(Giao thương với Nhật Bản.);
+859|Unit 12 Tổng hợp N3|産業|さんぎょう|Công nghiệp, ngành sản xuất|Ngành công nghiệp du lịch phát triển mạnh.|観光産業が盛んだ。(Ngành công nghiệp du lịch phát triển.);
+860|Unit 12 Tổng hợp N3|農業|のうぎょう|Nông nghiệp|Làm nghề nông ở vùng quê.|農業を営む。(Làm nông nghiệp.);
+861|Unit 12 Tổng hợp N3|工業|こうぎょう|Công nghiệp|Khu công nghiệp tập trung nhiều nhà máy.|工業が発達している。(Công nghiệp phát triển.);
+862|Unit 12 Tổng hợp N3|商業|しょうぎょう|Thương nghiệp, buôn bán|Trung tâm thương mại sầm uất.|商業の中心地。(Trung tâm thương nghiệp.);
+863|Unit 12 Tổng hợp N3|政治|せいじ|Chính trị|Quan tâm đến tình hình chính trị.|政治に関心を持つ。(Quan tâm đến chính trị.);
+864|Unit 12 Tổng hợp N3|経済|けいざい|Kinh tế|Học ngành kinh tế ở trường đại học.|大学で経済を学ぶ。(Học kinh tế ở đại học.);
+865|Unit 12 Tổng hợp N3|社会|しゃかい|Xã hội|Bước chân ra ngoài xã hội đi làm.|社会に出る。(Ra ngoài xã hội.);
+866|Unit 12 Tổng hợp N3|文化|ぶんか|Văn hóa|Tìm hiểu văn hóa truyền thống Nhật Bản.|日本の文化に興味がある。(Có hứng thú với văn hóa Nhật.);
+867|Unit 12 Tổng hợp N3|伝統|でんとう|Truyền thống|Giữ gìn lễ hội truyền thống lâu đời.|伝統を守る。(Giữ gìn truyền thống.);
+868|Unit 12 Tổng hợp N3|習慣|しゅうかん|Thói quen, phong tục|Thói quen dậy sớm tập thể dục.|早起きの習慣。(Thói quen dậy sớm.);
+869|Unit 12 Tổng hợp N3|歴史|れきし|Lịch sử|Nghiên cứu lịch sử cổ đại.|歴史を調べる。(Tìm hiểu lịch sử.);
+870|Unit 12 Tổng hợp N3|科学|かがく|Khoa học|Sự phát triển của khoa học kỹ thuật.|科学の進歩。(Sự tiến bộ của khoa học.);
+871|Unit 12 Tổng hợp N3|医学|いがく|Y học|Nghiên cứu y học hiện đại.|医学が進歩する。(Y học tiến bộ.);
+872|Unit 12 Tổng hợp N3|文学|ぶんがく|Văn học|Yêu thích văn học Nhật Bản.|日本文学を読む。(Đọc văn học Nhật Bản.);
+873|Unit 12 Tổng hợp N3|芸術|げいじゅつ|Nghệ thuật|Thưởng thức các tác phẩm nghệ thuật.|芸術に触れる。(Tiếp xúc với nghệ thuật.);
+874|Unit 12 Tổng hợp N3|美術|びじゅつ|Mỹ thuật|Đi xem triển lãm ở bảo tàng mỹ thuật.|美術館へ行く。(Đi đến bảo tàng mỹ thuật.);
+875|Unit 12 Tổng hợp N3|音楽|おんがく|Âm nhạc|Nghe nhạc thư giãn buổi tối.|音楽を聴く。(Nghe nhạc.);
+876|Unit 12 Tổng hợp N3|建築|けんちく|Kiến trúc|Kiến trúc gỗ truyền thống độc đáo.|日本の建築。(Kiến trúc Nhật Bản.);
+877|Unit 12 Tổng hợp N3|交通|こうつう|Giao thông|Giao thông công cộng rất thuận tiện.|交通が便利だ。(Giao thông thuận tiện.);
+878|Unit 12 Tổng hợp N3|通信|つうしん|Thông tin liên lạc, viễn thông|Công nghệ viễn thông hiện đại.|通信技術。(Công nghệ thông tin liên lạc.);
+879|Unit 12 Tổng hợp N3|報道|ほうどう|Báo chí, đưa tin|Đưa tin nhanh chóng chính xác.|ニュースを報道する。(Đưa tin thời sự.);
+880|Unit 12 Tổng hợp N3|合格|ごうかく|Thi đỗ, thành công|Chúc mừng bạn đã hoàn thành 880 từ Mimikara N3!|JLPT N3に必ず合格する！(Nhất định sẽ thi đỗ JLPT N3!)
+`);
+ADD_Q("u12_all","Tổng hợp N3: Thử thách về đích (781–880)","Cụm quán dụng ngữ, Katakana & Từ vựng xã hội N3","先輩に（　）をもらう。|アドバイス,アンケート,ショック,トラブル|0|Nhận lời khuyên: アドバイスをもらう;駅で友達と（　）をする。|まちあわせ,といあわせ,うちあわせ,くみあわせ|0|Hẹn gặp nhau: 待ち合わせをする;この部屋がとても（　）。|きにいった,きがついた,きになった,きをつかった|0|Ưng ý, thích: 気に入る;困ったときは（　）が大切だ。|たすけあい,はなしあい,つきあい,みおくり|0|Giúp đỡ lẫn nhau: 助け合い;JLPT N3に必ず（　）する！|ごうかく,せつやく,しょうひ,ゆしゅつ|0|Thi đỗ: 合格する！");
+</script> 
+</body> 
+</html>
+
+
+
+
+
+
+
+
